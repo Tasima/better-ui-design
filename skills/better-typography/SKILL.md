@@ -5,13 +5,13 @@ description: Sets and reviews how text renders, from the type scale and spacing 
 
 # Typography
 
-This skill sets and reviews how text renders, from the type scale and spacing to font loading, wrapping and punctuation. It writes every fix in the project's styling system, and the [cheat sheet](css-cheat-sheet.md) gives the Tailwind form of each declaration with no obvious utility.
+This skill sets and reviews how text renders, from the type scale and spacing to font features, wrapping and punctuation. It writes every fix in the project's styling system, and the [cheat sheet](css-cheat-sheet.md) gives the Tailwind form of each declaration with no obvious utility.
 
 The words belong to `better-writing`, semantic heading structure to `better-accessibility` and spatial RTL layout to `better-layout`. Measure contrast with `better-colors`; whether it passes is `better-accessibility`'s.
 
 ## Measured, not preferred
 
-Some values here are exact. Unitless line-height, weight `400` or heavier below `18px`, a 60–75 character measure, `16px` inputs on iOS and `tabular-nums` on changing values are findings when missed.
+Some values here are exact. Line-height without `px`, weight `400` or heavier below `18px`, a 60–75 character measure, `16px` inputs on iOS and `tabular-nums` on changing values are findings when missed.
 
 Letter-spacing, pairing and scale ratios are heuristics. Report them only where they break the project's own scale. Never propose a new typeface, paid or free, unless the task asks for a type change.
 
@@ -19,7 +19,7 @@ Letter-spacing, pairing and scale ratios are heuristics. Report them only where 
 
 Rarely use more than three fonts; marketing pages can carry more than apps. Weight and size carry hierarchy, so each extra weight or size dilutes it. Pair for contrast. A serif headline over a sans body reads as deliberate, two near-identical sans-serifs read as a mistake.
 
-Below `18px`, use weight `400` or heavier. Weights `100`–`300` belong at `28px` and up, checked against the background even there. `Display` and `Text` cuts, formats and fallback stacks are in [choosing-fonts.md](choosing-fonts.md).
+Below `18px`, use weight `400` or heavier. Weights `100`–`300` belong at `28px` and up, checked against the background even there, and in between only where the face runs heavy. `Display` and `Text` cuts, formats and fallback stacks are in [choosing-fonts.md](choosing-fonts.md).
 
 ## Load the faces the design uses
 
@@ -43,7 +43,7 @@ Map heading levels to descending steps of the scale, so a subordinate heading ne
 
 ## Line-height by role
 
-Display text `1.1`, headings `1.2`–`1.3`, body copy `1.5`–`1.6`. Use unitless values so line-height scales with the font size; a fixed `24px` does not.
+Display text `1.1`, headings `1.2`–`1.3`, body copy `1.5`–`1.6`. Use unitless values so line-height scales with the font size; a fixed `24px` does not. A `rem` line-height beside a `rem` size, as in Tailwind's `text-sm/6`, also scales. A child that changes size inherits it unscaled, so give that child its own line-height.
 
 Tight line-height is for short text. Anything that wraps to three or more lines needs at least `1.4`, even in a height-constrained row. See the [card description example](spacing-and-sizing.md#line-height-for-wrapping-text).
 
@@ -62,7 +62,7 @@ Cap long-form text at 60–75 characters per line. Any unit works, as long as a 
 - `text-wrap: balance` evens out headings and short descriptions. Never on paragraphs, and Chromium ignores it past six lines.
 - `text-wrap: pretty` keeps a lone word off the last line. Safe on any paragraph, long-form included.
 - `overflow-wrap: break-word` where a long word, link or ID could escape the container.
-- `white-space: nowrap` on labels and badges where a line break looks broken.
+- `white-space: nowrap` on short labels, badges and pairs such as an icon and its label, where a line break looks broken. Text of unknown or translated length wraps or truncates instead.
 
 Keep interface text at `text-align: start`. `justify` belongs only in specific editorial layouts.
 
@@ -72,7 +72,7 @@ Apply `font-variant-numeric: tabular-nums` to timers, counters, prices and numer
 
 ## Truncate with a way back
 
-For one line, `overflow: hidden`, `text-overflow: ellipsis` and `white-space: nowrap`, which Tailwind's `truncate` sets together. For several, `display: -webkit-box`, `-webkit-box-orient: vertical`, `-webkit-line-clamp: 3` and `overflow: hidden`, which Tailwind's `line-clamp-3` emits.
+For one line, `overflow: hidden`, `text-overflow: ellipsis` and `white-space: nowrap`. For several, `display: -webkit-box`, `-webkit-box-orient: vertical`, `-webkit-line-clamp: 3` and `overflow: hidden`.
 
 A truncated value needs a way back to the full text, which `better-layout` owns.
 
@@ -84,13 +84,13 @@ Rendered text uses typographic characters, never their keyboard stand-ins. Curly
 
 ## Underlines from the font
 
-Set `text-underline-position: from-font` and `text-decoration-thickness: from-font`, or tune `text-underline-offset` and thickness by hand. A dotted `text-decoration-style` hints that a word carries extra information, such as an abbreviation or a defined term. See the [underline recipes](details-and-accessibility.md#underlines).
+Set `text-underline-position: from-font` and `text-decoration-thickness: from-font`, or tune `text-underline-offset` and thickness by hand. Leave `text-decoration-skip-ink` at `auto` so the line breaks around descenders. A dotted `text-decoration-style` hints that a word carries extra information, such as an abbreviation or a defined term. See the [underline recipes](details-and-accessibility.md#underlines).
 
 Color is the only part of a real underline that animates reliably. Any other underline animation needs a separate element, and its motion is `better-motion`'s.
 
 ## Inputs at 16px on mobile
 
-iOS Safari zooms the whole page when an input's text is smaller than `16px`. Two fixes hold `16px` and look different, so ask which one the design wants, or offer both in a review:
+iOS Safari zooms the whole page when a form field's text is smaller than `16px`. Two fixes hold `16px` and look different, so ask which one the design wants, or offer both in a review:
 
 - Size the input up on mobile (`text-base sm:text-sm`). Changes how it looks on small screens.
 - Keep `font-size: 16px` and render the intended size with `transform: scale()`. Identical at every viewport, more code to maintain.
@@ -103,13 +103,21 @@ Start long-form body text at `16px`, the browser default. Move off it only for a
 
 UI text can go smaller. Start inputs and menus at `14px` and captions at `13px`, and rarely go below `12px`. Set `font-size` in `rem` so the reader's browser font size still applies.
 
-## Font smoothing on the root
+## Fluid sizes keep a `rem` term
 
-Apply `-webkit-font-smoothing: antialiased` and `-moz-osx-font-smoothing: grayscale` once on the root, never per component. Tailwind's `antialiased` sets both.
+A font size in `vw` alone ignores the reader's browser font size and does not grow with zoom. Write fluid sizes as `clamp()` with `rem` bounds and a `rem` term in the preferred value, such as `clamp(1.5rem, 1rem + 2vw, 2.25rem)`.
+
+Keep the maximum at most 2.5 times the minimum, so 200% zoom can still double the text, which `better-accessibility` requires. On a phone, a display heading steps down the scale instead of keeping its desktop size.
+
+## Font smoothing on the root, if at all
+
+`-webkit-font-smoothing: antialiased` and `-moz-osx-font-smoothing: grayscale` act only on macOS, where they render text thinner. Using them is the project's call, so a project without them is not a finding.
+
+Where the project uses them, set them once on the root. A component adds them only for light text on a dark surface, where default rendering looks heavy.
 
 ## Language and bidi behavior
 
-Set `lang` so browsers and assistive technology pick the right quotes, hyphenation and pronunciation. Set `dir` on the document and wherever direction changes. Wrap a mixed-direction value in `<bdi>` and never reorder digits by hand. How multi-line paragraphs and numbers behave is in [wrapping-and-punctuation.md](wrapping-and-punctuation.md#internationalization).
+Set `lang` so browsers and assistive technology pick the right quotes, hyphenation and pronunciation. Mark brand names, code and other text that must stay untranslated with `translate="no"`. Set `dir` on the document and wherever direction changes. Wrap a mixed-direction value in `<bdi>` and never reorder digits by hand. How multi-line paragraphs and numbers behave is in [wrapping-and-punctuation.md](wrapping-and-punctuation.md#internationalization).
 
 ## Trim text boxes in tight containers
 
@@ -131,21 +139,22 @@ Keep text selectable by default. `::selection` can carry brand into the reading 
 | --- | --- |
 | `font-weight` value with no matching weight in the loaded `@font-face` files | Load that face or use a weight the family ships |
 | `font-synthesis: none` on body or interface text | Remove it; set only the unwanted longhand after checking the fallback stack |
-| `font-variation-settings: "wght"` or `"opsz"` | `font-weight`; drop `"opsz"` so `font-optical-sizing: auto` applies |
+| `font-variation-settings: "wght"` or `"opsz"` | `font-weight`; drop `"opsz"` so `font-optical-sizing: auto` applies, unless the design decouples it on purpose |
 | `font-feature-settings: "tnum"` or `"zero"` | `font-variant-numeric: tabular-nums` or `slashed-zero` |
-| `line-height` in `px` or `rem` | A unitless value |
+| `line-height` in `px`, `leading-[Npx]` or `text-*/[Npx]` | A unitless value |
 | `leading-none` or `leading-tight` on a description, card body or other text that wraps to three or more lines | `1.4` or more |
-| `letter-spacing` in `px` | The same value in `em` |
+| `letter-spacing` in `px` or `tracking-[Npx]` | The `px` value divided by the font size, in `em` |
 | Body `font-size` in `px` | `rem` |
-| Weight `100`–`300` or `font-thin`, `font-light` on text under `18px` | `400` or heavier |
-| `text-wrap: balance` on a paragraph | `text-wrap: pretty` |
-| `text-align: justify` in application UI | `text-align: start` |
+| `font-size` in `vw` with no `rem` term, or a `clamp()` whose maximum passes 2.5 times its minimum | `clamp()` with `rem` bounds and a `rem` term, its maximum at most 2.5 times its minimum |
+| Weight `100`–`300`, `font-thin`, `font-extralight` or `font-light` on text under `18px` | `400` or heavier |
+| `text-wrap: balance` or `text-balance` on a paragraph | `text-wrap: pretty` or `text-pretty` |
+| `text-align: justify` or `text-justify` in application UI | `text-align: start` |
 | `-webkit-line-clamp` without `display: -webkit-box` | Add `display: -webkit-box` and `-webkit-box-orient: vertical` |
 | A timer, counter, price or numeric column without `tabular-nums` | `font-variant-numeric: tabular-nums` |
 | `...`, `--` or a hyphenated range in rendered strings | `…`, an em dash or an en dash |
 | `text-decoration-skip-ink: none` | Remove it; set `text-underline-offset` or `from-font` instead |
-| `<input>` with `text-sm` or `14px` and no mobile override | One of the **Inputs at 16px on mobile** fixes |
-| `-webkit-font-smoothing` or `antialiased` inside a component | Move it to the root |
+| `<input>`, `<textarea>` or `<select>` under `16px`, such as `text-sm` or `14px`, with no mobile override | One of the **Inputs at 16px on mobile** fixes |
+| `-webkit-font-smoothing` or `antialiased` on a component that is not a dark surface | Move it to the root |
 | Mixed-direction value such as a name, number or URL without `<bdi>` or `dir` | Wrap it in `<bdi>` |
 | `user-select: none` or `select-none` on a layout root or text container | Remove it; keep it only on a drag or gesture surface |
 

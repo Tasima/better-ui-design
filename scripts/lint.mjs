@@ -97,6 +97,26 @@ export function punctuationProblems(text) {
   return problems;
 }
 
+// Support tables move every few months, so a claim pinned to one browser
+// release goes stale. Say what browsers without the feature get instead.
+const BROWSER = "(?:Chrome|Chromium|Edge|Firefox|Safari)";
+const STALE_SUPPORT = [
+  new RegExp(`\\bnot yet (?:supported )?(?:in |by )?${BROWSER}\\b`),
+  new RegExp(`\\bno ${BROWSER} yet\\b`),
+  new RegExp(`\\b${BROWSER} \\d+(?:\\.\\d+)?\\+`),
+];
+
+export function staleSupportProblems(text) {
+  const problems = [];
+  proseOnly(text)
+    .replaceAll(LINK_START, "")
+    .split("\n")
+    .forEach((line, i) => {
+      if (STALE_SUPPORT.some((re) => re.test(line))) problems.push({ line: i + 1, message: "browser support claim that goes stale" });
+    });
+  return problems;
+}
+
 export function headingProblems(text) {
   const problems = [];
   stripCode(text)
@@ -301,6 +321,7 @@ function lintProse(file, content, fail, { sentenceLength = true } = {}) {
     if (s.words > MAX_SENTENCE_WORDS) fail(file, `sentence has ${s.words} words, limit ${MAX_SENTENCE_WORDS}: "${s.text.slice(0, 70)}..."`);
   }
   for (const p of punctuationProblems(content)) fail(file, `${p.message} (prose line ${p.line})`);
+  for (const p of staleSupportProblems(content)) fail(file, `${p.message}. Say what browsers without it get (prose line ${p.line})`);
   for (const h of headingProblems(content)) fail(file, h);
 }
 
