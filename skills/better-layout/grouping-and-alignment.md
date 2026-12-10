@@ -4,8 +4,6 @@ Recipes for grouping, control distinction, shared edges, logical properties and 
 
 ## Group with space, not lines
 
-Reach for each tool only where the one before it can't carry the structure:
-
 1. **Negative space**, the default.
 2. **Background shapes**, a card or filled container, where a group must read as one unit such as a selectable row or a draggable card.
 3. **Separator lines**, for dense data where space costs too much, such as tables and long settings lists.
@@ -32,12 +30,11 @@ Where a separator is genuinely needed, keep it a low-contrast hairline. Never pa
 ## Keep controls distinct from content
 
 ```html
-<!-- Bad: action looks exactly like the description text next to it -->
-<p class="text-zinc-600">Your trial ends soon. Upgrade now</p>
+<!-- Bad: the link inherits the text's color and, under Tailwind's reset, loses its underline -->
+<p class="text-zinc-600">Your trial ends soon. <a href="/billing">Upgrade now</a></p>
 
 <!-- Good: the underline marks the action -->
-<p class="text-zinc-600">Your trial ends soon.</p>
-<button class="font-medium underline underline-offset-2">Upgrade now</button>
+<p class="text-zinc-600">Your trial ends soon. <a href="/billing" class="font-medium underline underline-offset-2">Upgrade now</a></p>
 ```
 
 The inverse holds too. A non-clickable badge shaped exactly like the buttons beside it collects dead clicks.
@@ -45,8 +42,7 @@ The inverse holds too. A non-clickable badge shaped exactly like the buttons bes
 ## Align to shared edges
 
 - Typical stray edges are an icon 2px off the text edge and a card padded unlike its neighbor.
-- Deeper nesting repeats the same spacing step rather than inventing a new one.
-- Numbers in tables take `text-align: end`, text takes `text-align: start`. Tabular figures are `better-typography`'s.
+- Numeric table columns take `text-align: end`. Tabular figures are `better-typography`'s.
 
 ```css
 /* Good: one shared leading edge, one indent step */
@@ -81,7 +77,7 @@ The inverse holds too. A non-clickable badge shaped exactly like the buttons bes
 
 Flex rows and grid columns follow the inline direction, so they mirror under `dir="rtl"` on their own. Physical values inside them do not mirror, and neither do `translateX`, `background-position` or anything hand-positioned with `left` and `right`.
 
-Where arrangement encodes progression, as in star ratings, step indicators and progress bars, the sequence mirrors in RTL. Stars fill from the leading edge, which is the right in RTL. Digit order inside numbers never reverses; that and other bidi rules belong to `better-typography`.
+Where arrangement encodes progression, as in star ratings, step indicators and progress bars, the sequence mirrors in RTL. Stars fill from the leading edge, which is the right in RTL. Media playback controls and their timeline are the exception. They show the direction of the media, not of reading, so they stay left to right. Digit order inside numbers never reverses; that and other bidi rules belong to `better-typography`.
 
 ## Order by importance
 
