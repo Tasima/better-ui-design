@@ -1,10 +1,11 @@
 {
   "name": "interfaces",
   "description": "Skills for building great product interfaces: typography, colors, layout, accessibility, UI polish, motion and writing.",
+  "version": "1.27.0",
   "version": "1.26.1",
   "author": {
-    "name": "Jakub Krehel",
-    "email": "jakub@kbo.sk"
+    "name": "Tasima Hapazari",
+    "email": "tasimahapaz@gmail.com"
   },
   "homepage": "https://interfaces.dev/",
   "repository": "https://github.com/jakubkrehel/skills",

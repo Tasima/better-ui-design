@@ -16,7 +16,7 @@ Tailwind 4 equivalents for the declarations in this skill whose utility is not t
 | Declaration | Tailwind |
 | --- | --- |
 | `font-synthesis-weight: none` | `[font-synthesis-weight:none]` |
-| `font-variation-settings` | `[font-variation-settings:"GRAD"_80]` |
+| `font-variation-settings` | `[font-variation-settings:'GRAD'_80]` |
 | `font-variant-caps` | `[font-variant-caps:small-caps]` |
 | `font-variant-position` | `[font-variant-position:super]` |
 | `text-box: trim-both cap alphabetic` | `[text-box:trim-both_cap_alphabetic]` |
@@ -24,4 +24,4 @@ Tailwind 4 equivalents for the declarations in this skill whose utility is not t
 | `-webkit-text-stroke` | `[-webkit-text-stroke:1px_black]` |
 | `initial-letter` | `[initial-letter:3]` |
 
-`text-decoration-thickness: from-font` is the exception with a named utility, `decoration-from-font`.
+Two named utilities are easy to miss. `text-decoration-thickness: from-font` is `decoration-from-font`, and `overflow-wrap: break-word` is `wrap-break-word`.

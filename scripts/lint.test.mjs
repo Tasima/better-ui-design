@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { lint, punctuationProblems, sentences } from "./lint.mjs";
+import { lint, punctuationProblems, sentences, staleSupportProblems } from "./lint.mjs";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -38,6 +38,15 @@ test("punctuation", () => {
   assert.deepEqual(messages("Read every state, walk each one, and report the rest."), []);
 });
 
+test("browser support claims", () => {
+  const count = (text) => staleSupportProblems(text).length;
+  assert.equal(count("Supported in Chromium 133+ and Safari 18.2+."), 1);
+  assert.equal(count("Works in Safari, not yet Firefox."), 1);
+  assert.equal(count("Sizes the drop cap, no Firefox yet."), 1);
+  assert.equal(count("Browsers without `text-box` keep the default leading."), 0);
+  assert.equal(count("Use `Safari 18+` in code."), 0);
+});
+
 const cases = [
   ["a description that drifts from its README line", "skills/better-ui/SKILL.md", (t) => t.replace("Polishes surfaces", "Polishes all surfaces"), /line for "better-ui" must read/],
   ["a name that drifts from its directory", "skills/break/SKILL.md", (t) => t.replace("name: break", "name: breaks"), /must match directory/],
@@ -51,6 +60,7 @@ const cases = [
   ["a sibling skill that does not exist", "skills/better-ui/SKILL.md", (t) => `${t}\nThat belongs to \`better-forms\`.\n`, /does not exist/],
   ["a mirrored file edited alone", "skills/variant/picker.md", (t) => t.replace(/^- .*$/gm, "- changed"), /drifted from/],
   ["a mirrored paragraph edited alone", "skills/break/SKILL.md", (t) => t.replace("A scratch route inside the app holds the real component,", "A scratch route inside the app holds the real component"), /word for word/],
+  ["a browser support claim pinned to a release", "skills/better-ui/SKILL.md", (t) => `${t}\nSupported in Safari 18.2+.\n`, /goes stale/],
   ["a contrast threshold changed in one skill", "skills/better-colors/contrast.md", (t) => t.replace("| Text | 4.5:1 |", "| Text | 4:1 |"), /shared contrast threshold/],
   ["a README line for a skill that is gone", "README.md", (t) => t.replaceAll("better-ui", "better-uix"), /no line for skill "better-ui"/],
 ];
