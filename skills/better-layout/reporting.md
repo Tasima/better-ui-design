@@ -2,7 +2,7 @@
 
 The severity ladder and format for a standalone review. `better-interface` replaces both when it orchestrates.
 
-**Severity.** `HIGH` blocks content or an action at a supported viewport. Clipping or overlap at 320px width or 200% zoom is always `HIGH`, as is truncated content with no way to the full value. So is content past a scroll edge or behind a disclosure with no visible cue. `MEDIUM` harms hierarchy, reading order or adaptability. `LOW` is isolated alignment or spacing polish.
+**Severity.** `HIGH` blocks content or an action at a supported viewport. Content or a control clipped, overlapped or unreachable at 320px width or 200% zoom is always `HIGH`, as is truncated content with no way to reach the full value. So is content or a control reachable only past a scroll edge or behind a disclosure that has no visible cue. `MEDIUM` harms hierarchy, reading order or adaptability. `LOW` is isolated alignment or spacing polish.
 
 **Format.** Group findings under the principle each violates, ordered by severity, one row per root cause listing every location it appears in:
 

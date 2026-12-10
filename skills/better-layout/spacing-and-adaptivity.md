@@ -1,6 +1,6 @@
 # Spacing and adaptivity
 
-Recipes for control clearance, edge insets, disclosure cues, edge behavior, breakpoints, shrinking and growth.
+Recipes for control clearance, disclosure cues, edge behavior, breakpoints, shrinking and growth.
 
 ## Borderless controls need more clearance
 
@@ -27,37 +27,12 @@ Nothing marks where one borderless target ends and the next begins, so the space
 </div>
 ```
 
-Target sizes and hit-area expansion belong to `better-accessibility`. Space controls so their expanded hit areas never overlap.
-
-## Inset buttons from the edges
-
-A button pressed against the viewport looks like system chrome and clips against curved corners and gesture zones.
-
-```css
-/* Good: inset action bar */
-.action-bar {
-  padding-inline: 16px;
-  padding-bottom: calc(16px + env(safe-area-inset-bottom));
-}
-.action-bar button { width: 100%; }
-
-/* Bad: button glued to three edges, and 100vw adds the scrollbar width */
-.action-bar button {
-  width: 100vw;
-  position: fixed;
-  bottom: 0;
-}
-```
-
-The button can still span the full content width inside the margins.
-
 ## Hint at hidden content
 
 - **Peeking items.** A row of cards that ends exactly at the container edge looks complete, and nobody scrolls it.
-- **Disclosure controls.** A collapsed section gets a chevron or a "Show more" control naming what is hidden: "Show 12 more results", not "More".
-- **Truncated values.** Pair the clamp with an expand control, a link to a detail view or a tooltip that also opens on keyboard focus. A hover-only `title` attribute does not count, because keyboard and touch users never see it.
+- **Disclosure controls.** A collapsed section gets a chevron or a "Show more" control. Its label wording is `better-writing`'s.
 
-The item width sets the peek: width = `100%` + padding − gap − peek, since `100%` is the container's content box. Scroll padding keeps snapped items on the content edge.
+The item width sets the peek. Make it `100%` plus one side's padding, minus the gap and the peek, since `100%` is the container's content box. Scroll padding keeps snapped items on the content edge.
 
 ```css
 .scroller {
@@ -94,11 +69,30 @@ The item width sets the peek: width = `100%` + padding − gap − peek, since `
 .article > .full-bleed { grid-column: 1 / -1; }
 ```
 
-Safe-area insets are physical, so a floating button pairs each physical side with its own inset and overrides it in RTL:
+A button pressed against the viewport looks like system chrome and clips against curved corners and gesture zones. In landscape the notch takes one side, so each side pads by its own inset.
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ```
+
+```css
+/* Good: inset action bar, clear of the notch in landscape */
+.action-bar {
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+}
+.action-bar button { width: 100%; }
+
+/* Bad: button glued to three edges, and 100vw adds the scrollbar width */
+.action-bar button {
+  width: 100vw;
+  position: fixed;
+  bottom: 0;
+}
+```
+
+A floating button sits on one physical side, so an override moves it in RTL:
 
 ```css
 .fab {
@@ -111,13 +105,16 @@ Safe-area insets are physical, so a floating button pairs each physical side wit
   left: calc(16px + env(safe-area-inset-left));
 }
 
-/* Sticky header never covers an anchor target or a focused element */
-html { scroll-padding-block-start: var(--header-height); }
+/* Sticky chrome never covers an anchor target or a focused element */
+html {
+  scroll-padding-block-start: var(--header-height);
+  scroll-padding-block-end: var(--footer-height);
+}
 ```
 
 ## Hold structure until it breaks
 
-Break where the layout stops fitting, not at `768px` because a preset says so. That is where the sidebar squeezes content below its minimum measure, or a card grid drops below a usable column width.
+A layout stops fitting where the sidebar squeezes content below its minimum measure, or a card grid drops below a usable column width.
 
 ```css
 /* Good: component adapts to its container */
@@ -137,24 +134,31 @@ A query styles only descendants of the container, never the container itself. `c
 ## Say which children shrink
 
 ```html
-<!-- Good: the avatar keeps its size, and the name shrinks and truncates -->
+<!-- Good: the avatar keeps its size, and the text column shrinks so each line truncates -->
 <div class="flex items-center gap-2">
-  <img class="size-8 shrink-0 rounded-full" src="…" alt="">
-  <span class="min-w-0 truncate">A very long display name</span>
+  <div class="grid size-8 shrink-0 place-items-center rounded-full bg-zinc-200">AK</div>
+  <div class="min-w-0">
+    <p class="truncate">A very long display name</p>
+    <p class="truncate text-sm text-zinc-500">a.very.long.address@example.com</p>
+  </div>
 </div>
 
-<!-- Bad: the name refuses to shrink, so the row overflows or squashes the avatar into a capsule -->
+<!-- Bad: the text column won't shrink below its longest line, so the row overflows and the avatar squashes into a capsule -->
 <div class="flex items-center gap-2">
-  <img class="size-8 rounded-full" src="…" alt="">
-  <span class="truncate">A very long display name</span>
+  <div class="grid size-8 place-items-center rounded-full bg-zinc-200">AK</div>
+  <div>
+    <p class="truncate">A very long display name</p>
+    <p class="truncate text-sm text-zinc-500">a.very.long.address@example.com</p>
+  </div>
 </div>
 ```
 
 ```css
-/* Good: the same row, and a track that can shrink below a long word or a wide table */
+/* Good: the same row, a track that can shrink below a long word, and a table that scrolls on its own */
 .avatar { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; }
-.name { min-width: 0; }
+.text { min-width: 0; }
 .grid { grid-template-columns: minmax(0, 1fr); }
+.table-wrap { overflow-x: auto; }
 
 /* Bad: the track grows to its content and overflows the viewport */
 .grid { grid-template-columns: 1fr; }
@@ -171,10 +175,10 @@ A query styles only descendants of the container, never the container itself. `c
 .button { width: 96px; overflow: hidden; }
 ```
 
-Fixed-height containers clip text at 200% zoom and in long locales. Use `min-height` where a floor is needed. Where a box must cap its height, pair `max-height` with `overflow-y: auto`.
+Where a box must cap its height, pair `max-height` with `overflow-y: auto`.
 
 Typical clip-prone spots are the bottom edge of a resizable pane, the bottom of a modal taller than the viewport and anything the on-screen keyboard covers:
 
 - Size full-height panes with `100dvh`, not `100vh`, which ignores mobile browser toolbars.
 - Give a modal `max-height: 100dvh`, a scrolling body and an action row outside the scroll area.
-- Keep primary actions in stable chrome, such as a sticky footer with safe-area padding or the top of the view.
+- By default the keyboard shrinks only the visual viewport, so it covers anything `position: fixed` at the bottom. Where the browser supports it, `interactive-widget=resizes-content` in the viewport meta resizes the layout instead.
