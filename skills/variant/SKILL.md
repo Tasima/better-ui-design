@@ -77,13 +77,13 @@ Render one variant at a time, full size. Thumbnails distort spacing and scale, a
 
 Variant files may import production components. Only the hosting page imports a variant, and nothing else imports from the harness.
 
-Where no page can host it, build one self-contained HTML file and keep the same picker.
+Where no page can host it, build one self-contained HTML file in a scratch directory outside the project and keep the same picker. Otherwise use the dev server already running, or start it with the project's own command and keep that command for the hand-over.
 
 Give every variant real content: product-shaped copy, plausible names and the number of items the page will really carry. Lorem ipsum and three rows make every structure look good.
 
 ## 5. Present the tradeoffs and stop
 
-Load the page once in a browser already at hand and flip through every variant. Each one renders, each interaction responds and the console is clean. With no browser at hand, say so and hand the URL over for the user to check.
+Load the page once in a browser already at hand and flip through every variant. Each one renders, each interaction responds and the console is clean. View each at 320px and tab through it, or say the floor was checked from source only. With no browser at hand, say so and hand the URL over for the user to check.
 
 Then hand the decision over:
 
@@ -92,7 +92,7 @@ Then hand the decision over:
 | Quiet | Lowest visual weight | The page is used daily | Least memorable |
 | Editorial | Largest type, most space | The moment deserves weight | Eats vertical space |
 
-Say where the picker is running, which key flips it and which width you judged at. The answer can change between 375px and 1440px.
+Say where the picker is running, which key flips it and which width you judged at. The answer can change between 375px and 1440px. Give the command that restarts the dev server and list every file you created or edited, the router entry included.
 
 Never mark a favourite in the table. Asked directly, answer from how often the piece is seen and from the product's personality, not from which one you enjoyed building.
 

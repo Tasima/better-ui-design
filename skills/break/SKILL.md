@@ -8,9 +8,13 @@ disable-model-invocation: true
 
 This skill takes one component and renders it on a harness page under every scenario that can actually reach it. That page is the deliverable: a visual report the user scrolls through, every scenario on one page, with the breaks marked.
 
-It observes rather than judges. A finding here is something that visibly broke on the page, named in the vocabulary of the domain skill that owns the fix. Reviewing code against a standard is `interface-review` and `better-interface`; exploring design alternatives is `variant`; working through a component's product states one at a time is `state-machine`. Sweeping a whole app across its widths is `viewport-audit`.
+Reviewing code against a standard is `interface-review` and `better-interface`; exploring design alternatives is `variant`; working through a component's product states one at a time is `state-machine`. Sweeping a whole app across its widths is `viewport-audit`.
 
 Where `variant` insists on the real page, this skill isolates on purpose. You are not judging how the component looks in context. You are checking whether it defends itself when the content is worst-case.
+
+## Seen, not predicted
+
+It observes rather than judges. A finding here is something that visibly broke on the page, named in the vocabulary of the domain skill that owns the fix. A predicted failure is not a finding, and the skill issues no verdict.
 
 The whole run is build, look once, report: minutes, not a session. Nothing in it justifies instrumentation, browser debugging or a second pass.
 
@@ -36,13 +40,15 @@ A scratch route inside the app holds the real component, imported from the proje
 
 Where the framework splits server from client components, the page is client code, `"use client"` in Next. Otherwise fixture data can silently vanish crossing that boundary, and the page renders empty.
 
+Keep the page and its fixtures in one folder, such as `/break/<component>`, so removal is one delete. Use the dev server already running, or start it with the project's own command and keep that command for the hand-over.
+
 Labels, container widths and fixture props are everything the page adds. No fonts or styles of its own, no simulated themes or token swaps, no probes. A component observed under any of those is a different component.
 
-Feed scenarios as props and fixture data. The harness never imports production state, never wires to live data and production never imports from the harness.
+Feed scenarios as props where the component takes its data as props. Otherwise use the app's own data seam, such as a seeded query cache, a mock provider or the project's request mocks. The harness never imports production state, never wires to live data and production never imports from the harness.
 
 ## 4. Look once
 
-Load the page once in a browser already at hand, skim every scenario top to bottom and note what visibly broke. "Text escapes the field's right edge", never "spacing feels tight". A predicted failure is not a finding.
+Load the page once in a browser already at hand, skim every scenario top to bottom and note what visibly broke. "Text escapes the field's right edge", never "spacing feels tight".
 
 With no browser at hand, say so and hand the URL over for the user to check. Launching, window-wrangling or debugging a browser is out of budget. When you skipped the look, the report is the URL and the scenario list, with no findings table and no page notes.
 
@@ -57,9 +63,7 @@ Report findings as a table, broken scenarios first:
 | One unbreakable 60-character string | Overflows the card, no wrap and no truncation | `better-typography` |
 | Zero items | Blank region with no message | `better-writing` |
 
-This skill owns no domain rules and issues no verdict.
-
-"Everything survived" is a complete and useful report. Say which scenarios are on the page and where it is running, so the user can see every one themselves. End there rather than padding the result with preferences.
+"Everything survived" is a complete and useful report. Say which scenarios are on the page and where it is running, so the user can see every one themselves. Give the command that restarts the dev server and list every file you created or edited, the router entry included. End there rather than padding the result with preferences.
 
 Do not fix anything unasked. On a request to fix, follow the owner skill's rules, then re-render the failing scenarios to confirm.
 
@@ -71,6 +75,5 @@ The page is half the report, so it outlives the findings table. Leave it running
 
 | Mistake | Fix |
 | --- | --- |
-| A scenario missing the content it was fed | The harness is broken, not the component; make the page client code and reload once |
-| The viewport resized scenario by scenario | Widths are fixed containers on the page; one load shows them all |
+| A `setViewportSize` or resize call between scenarios | Widths are fixed containers on the page; one load shows them all |
 | A break in the table but unmarked on the page | Note it under the scenario's label; the page reads as the report on its own |

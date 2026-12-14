@@ -8,7 +8,11 @@ disable-model-invocation: true
 
 This skill takes one component and renders it on a throwaway page in every state it can be in. Mock data feeds each state, a switcher flips between them and the page is deleted in one step when you are done.
 
-It is a workbench, not a review. The page stays up while the user works on the visuals, one state on screen and every other a keypress away. Stacking hostile scenarios on one page for a single look is `break`, exploring alternative designs is `variant` and reviewing finished work is `interface-review`.
+Stacking hostile scenarios on one page for a single look is `break`, exploring alternative designs is `variant` and reviewing finished work is `interface-review`.
+
+## A workbench, not a review
+
+The page stays up while the user works on the visuals, one state on screen and every other a keypress away. It reports no findings. A state is done when it renders its mock data, whatever it looks like.
 
 ## 1. Scope one component
 
@@ -36,7 +40,7 @@ A scratch route inside the app holds the real component, imported from the proje
 
 Where the framework splits server from client components, the page is client code, `"use client"` in Next. Otherwise fixture data can silently vanish crossing that boundary, and the page renders empty.
 
-Render one instance in a container as wide as the component is in production. The container, the fixtures and the switcher are everything the page adds, with no fonts, styles or themes of its own. Keep the page, its fixtures and its switcher in one folder, such as `/states/audit-log`, so removal is one delete.
+Render one instance in a container as wide as the component is in production. The container, the fixtures and the switcher are everything the page adds, with no fonts, styles or themes of its own. Keep the page, its fixtures and its switcher in one folder, such as `/states/audit-log`, so removal is one delete. Use the dev server already running, or start it with the project's own command and keep that command for the hand-over.
 
 ## 4. Feed each state at the data boundary
 
@@ -61,7 +65,7 @@ Load the page once in a browser already at hand and flip through every state. Th
 
 With no browser at hand, say so and hand the URL over for the user to check.
 
-Then hand over the URL, the state list and the switcher keys. Stop there. Changing how a state looks is the user's next request, not part of this one.
+Then hand over the URL, the state list, the switcher keys and the command that restarts the dev server. List every file you created or edited, the router entry included. Stop there. Changing how a state looks is the user's next request, not part of this one.
 
 ## Re-check every state after each change
 
