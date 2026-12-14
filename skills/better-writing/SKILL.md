@@ -7,9 +7,11 @@ description: Writes and reviews interface copy, from labels and errors to empty 
 
 This skill writes and reviews interface copy such as labels, errors, empty states and confirmations, along with the terms that run through them. It matches the product's existing voice and flags copy that misleads people or leaves them without a way forward.
 
-A deliberate brand voice is not a defect. Raise a departure from plain language only when it creates inconsistency, ambiguity, translation risk or a tone the stakes don't support. Rewording that merely suits your taste is not a finding.
-
 How copy renders, including `text-transform`, truncation and smart punctuation, belongs to `better-typography`. Error markup, announcements and the attributes that carry accessible names belong to `better-accessibility`. Room for translated strings belongs to `better-layout`.
+
+## Voice, not taste
+
+A deliberate brand voice is not a defect. Raise a departure from plain language only when it creates inconsistency, ambiguity, translation risk or a tone the stakes don't support. A synonym is a finding only where the same thing is named two ways. Rewording that merely suits your taste is not a finding.
 
 ## Inventory the existing strings first
 
@@ -19,7 +21,7 @@ Before writing or reviewing, find where the copy lives and read the copy around 
 2. List the noun used for each object and the verb used for each action, as in "project" or "workspace" and "Delete" or "Remove".
 3. Note the case used per element type and any voice or content style guide.
 
-New copy uses the terms on that list. A synonym is a finding only where the same thing is named two ways.
+New copy uses the terms on that list.
 
 ## One voice, one vocabulary
 
@@ -82,7 +84,7 @@ An error is an instruction, and it belongs beside the field that failed:
 | Invalid date | Enter a date as DD/MM/YYYY |
 | Oops! Something went wrong. | Unable to save. Check your connection and try again. |
 
-No blame, no "oops" and no exclamation marks. Phrase hints positively, as in "Use at least 8 characters" rather than "Don't use fewer than 8". Show a known requirement as helper text before input, not only in the error. When the same error keeps firing, redesign the interaction so it cannot happen.
+No blame, no "oops" and no exclamation marks. Phrase hints positively, as in "Use at least 8 characters" rather than "Don't use fewer than 8". Show a known requirement as helper text before input, not only in the error. A date hint follows the user's locale, so the same error reads MM/DD/YYYY in the US. When the same error keeps firing, redesign the interaction so it cannot happen.
 
 ## Undo beats confirmation
 
@@ -117,7 +119,7 @@ Loading, saving and success copy is in [patterns.md](patterns.md#status-copy).
 
 ## Placeholders show an example
 
-A placeholder shows a realistic example in the format the field accepts, `name@example.com` or `DD/MM/YYYY`, never an instruction. Whether the field also needs a visible label is `better-accessibility`'s.
+A placeholder shows a realistic example in the format the field accepts, such as `name@example.com` or a date in the locale's order, never an instruction. Whether the field also needs a visible label is `better-accessibility`'s.
 
 ## Before you finish
 
@@ -132,7 +134,7 @@ A placeholder shows a realistic example in the format the field accepts, `name@e
 | `Please` in a routine instruction | Cut it |
 | A toggle label starting `Don't`, `Disable` or `Hide` | Describe the ON state |
 | `aria-label="Trash"`, `"Close icon"` or `"X"` | Name the action: "Delete project", "Close dialog" |
-| `toLocaleDateString()` with no locale, or a date built from `getMonth()` | `Intl.DateTimeFormat` with the user's locale |
+| `toLocaleDateString()` with no locale argument in SSR or in an app with a locale setting, or a date built from `getMonth()` | `Intl.DateTimeFormat` with the user's locale |
 | `Save Changes` beside `Discard changes` | One case per element type |
 
 ## Reporting
