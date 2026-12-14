@@ -17,7 +17,21 @@ const grid = Array.from({ length: Math.floor(1600 / step) + 1 }, (_, i) => 320 +
 const extra = values.at.split(',').filter(Boolean).map(Number);
 const widths = [...new Set([...grid, 1920, ...extra])].sort((a, b) => a - b);
 
-const { chromium } = createRequire(`${process.cwd()}/`)('playwright');
+const require = createRequire(`${process.cwd()}/`);
+const resolve = (name) => {
+  try {
+    return require(name);
+  } catch (error) {
+    if (error.code !== 'MODULE_NOT_FOUND') throw error;
+    return null;
+  }
+};
+const playwright = resolve('playwright') ?? resolve('@playwright/test');
+if (!playwright) {
+  console.error('Neither playwright nor @playwright/test resolves from here. Run from the project root, or use the agent-browser path in browsers.md.');
+  process.exit(2);
+}
+const { chromium } = playwright;
 const browser = await chromium.launch();
 
 try {

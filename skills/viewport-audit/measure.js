@@ -1,5 +1,5 @@
 (() => {
-  const state = { width: null, sizes: null, marks: null };
+  const state = { width: null, sizes: new WeakMap(), marks: null };
   const clipping = /auto|scroll|hidden|clip/;
   const freeze = '*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;caret-color:transparent!important}';
 
@@ -10,8 +10,11 @@
   };
 
   const clipped = (el) => {
+    if (getComputedStyle(el).position === 'fixed') return false;
     for (let p = el.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
-      if (clipping.test(getComputedStyle(p).overflowX)) return true;
+      const cs = getComputedStyle(p);
+      if (clipping.test(cs.overflowX)) return true;
+      if (cs.position === 'fixed') return false;
     }
     return false;
   };
@@ -103,17 +106,18 @@
 
     const boxes = [...document.body.querySelectorAll('*')].filter((el) => /size/.test(getComputedStyle(el).containerType));
     state.marks ??= thresholdsByBox(new Set(boxes));
-    const sizes = boxes.map(inlineSize);
     const crossings = new Set();
-    boxes.forEach((el, i) => {
-      if (!state.sizes || state.sizes[i] === undefined) return;
+    for (const el of boxes) {
+      const size = inlineSize(el);
+      const before = state.sizes.get(el);
+      state.sizes.set(el, size);
+      if (before === undefined) continue;
       for (const t of state.marks.get(el) ?? []) {
-        if (state.sizes[i] < t !== sizes[i] < t) crossings.add(`  ${label(el)} crosses ${Math.round(t)}px between ${state.width} and ${width}`);
+        if (before < t !== size < t) crossings.add(`  ${label(el)} crosses ${Math.round(t)}px between ${state.width} and ${width}`);
       }
-    });
+    }
     lines.push(...crossings);
     state.width = width;
-    state.sizes = sizes;
     return { width, failed, scroll, lines };
   };
 

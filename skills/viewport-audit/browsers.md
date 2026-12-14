@@ -29,7 +29,7 @@ Take evidence screenshots at twice the pixel density, so they stay sharp. The sc
 
 ## The sweep
 
-Run it from the project root, once for every route, so it resolves the project's own Playwright. `SKILL` is the folder this skill lives in.
+Run it from the project root, once for every route, so it resolves the project's own `playwright` or `@playwright/test`. When neither resolves, it exits and the agent-browser path below takes over. `SKILL` is the folder this skill lives in.
 
 ```bash
 node "$SKILL/sweep.mjs" http://localhost:3000 / /pricing /blog/longest-post --at 639,640,767,768
@@ -73,18 +73,25 @@ A state behind a click is opened after the load, as in `agent-browser find role 
 
 ## Playwright
 
-Write one short script in the working directory, never in the project. Run it from the project root so it resolves the project's own Playwright, with `SHOTS` and `SKILL` exported.
+Write one short `.mjs` script in the scratch directory, never in the project. Run it from the project root so it resolves the project's own Playwright, with `SHOTS` and `SKILL` exported.
 
 ```js
 import { createRequire } from 'node:module';
-const { chromium } = createRequire(`${process.cwd()}/`)('playwright');
+const require = createRequire(`${process.cwd()}/`);
+let playwright;
+try {
+  playwright = require('playwright');
+} catch {
+  playwright = require('@playwright/test');
+}
+const { chromium } = playwright;
 
 const browser = await chromium.launch();
 const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
 await context.addInitScript({ path: `${process.env.SKILL}/measure.js` });
 await context.addInitScript('Math.random = () => 0.5');
 const page = await context.newPage();
-await page.clock.setFixedTime(new Date('2026-01-15T10:00:00'));
+await page.clock?.setFixedTime(new Date('2026-01-15T10:00:00'));
 await page.goto('http://localhost:3000/pricing', { waitUntil: 'networkidle' });
 await page.evaluate(() => __viewportAudit.settle());
 console.log(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth));
