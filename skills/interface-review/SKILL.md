@@ -24,7 +24,7 @@ The whole invocation is the target, so `/interface-review pr 482` reviews pull r
 
 With no target supplied, resolve in this order and stop at the first match:
 
-1. `HEAD` is ahead of `git merge-base origin/<default-branch> HEAD`. Review that range **plus** any uncommitted changes, stating the commit count and the uncommitted file count separately.
+1. `HEAD` is ahead of `git merge-base origin/<default-branch> HEAD`, taken after `git fetch origin <default-branch>`. Review that range **plus** any uncommitted changes, stating the commit count and the uncommitted file count separately.
 2. The working tree is dirty. Review the uncommitted changes.
 3. Neither. There is no change to review, so follow **With no change, ask rather than invent one**.
 
@@ -92,7 +92,7 @@ Do not report scope creep. Whether a change does too much is a process question,
 
 ## 7. Hand the review to `better-interface`
 
-Hand `better-interface` the scope block and the affected surfaces. Give every finding its domain reviews return a status per **Classify every finding**, and report in the format below.
+Hand `better-interface` the scope block and the affected surfaces. Give every finding the domain reviews return a status per **Classify every finding**, and report in the format below.
 
 If `better-interface` is unavailable, report the scope block and the files in scope, name it as the missing skill and stop. Do not invent a severity scale, a cap or a verdict.
 

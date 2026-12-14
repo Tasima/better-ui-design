@@ -38,6 +38,6 @@ git diff -U0 "$BASE" <head-ref> -- . <exclusions> \
   | grep -E 'aria-|role=|alt=|htmlFor|for=|scope=|focus|outline|tabindex|prefers-|lang=|dir=|text-wrap|line-clamp|overflow-wrap|tabular-nums|font-feature|inset-|-inline|-block|<label|<button|<a[ >]|<nav|<main|<ul|motion-safe|motion-reduce'
 ```
 
-Leave `<head-ref>` off for a target that includes uncommitted work, so the diff runs against the working tree. Removed strings and swapped color tokens have no pattern; read those hunks.
+Leave `<head-ref>` off for a target that includes uncommitted work, so the diff runs against the working tree. For `staged`, put `--cached` in its place. Removed strings and swapped color tokens have no pattern; read those hunks.
 
 Read the surrounding hunk before deciding. A removed attribute is meaningless without the element it came from, and `-U0` deliberately hides that context.

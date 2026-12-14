@@ -6,12 +6,15 @@ How a review target becomes a file list, and the traps that fail quietly and lea
 
 Try `refs/remotes/origin/HEAD`, then `gh repo view --json defaultBranchRef`. If the ref is missing, ask the remote with `git remote set-head origin --auto` rather than guessing. It needs the network and writes only a ref under `.git`, so it is permitted; note it in Verification. With no remote at all, fall back to a local `main` or `master` and state which base you assumed.
 
+Run `git fetch origin <default-branch>` before taking any merge base against it. A stale `origin/<default-branch>` puts commits that already landed into the change. If the fetch fails, use the local ref and say in Verification that the base may be stale.
+
 ## Targets
 
 Accepted targets are `working`, `staged`, `branch`, `pr <n>`, a bare `<ref>` and an explicit `<a>..<b>` or `<a>...<b>` range. Anything else in the invocation is a `<ref>`.
 
 - `working` is every uncommitted change against `HEAD`, staged or not, plus untracked files.
 - `staged` is the index against `HEAD`, from `git diff --cached`. Read its files with `git show :path/to/file`.
+- For `working` and `staged`, `$BASE` is `HEAD`.
 - `branch` is the merge base with the default branch to `HEAD`, plus uncommitted changes.
 - A bare `<ref>` is everything since that ref, up to the current checkout with its uncommitted changes.
 
@@ -23,9 +26,17 @@ But use the dots the user wrote when they wrote a range. `<a>..<b>` compares the
 
 ## Pull requests
 
-Fetch the head into a remote-tracking ref, `git fetch origin "pull/<n>/head:refs/remotes/pr/<n>"`, and review it in place. This works for forks, which `origin/<branch>` does not.
+Fetch from the repository `gh` resolves, not from `origin` by assumption. In a fork's clone, `origin` is often the fork, which has no `pull/<n>` refs. Read the base from `gh pr view <n> --json baseRefName,baseRefOid`, then fetch the head and the base together:
 
-Diff against the pull request's own base, never the default branch by assumption. Read it from `gh pr view <n> --json baseRefName,baseRefOid` and fetch it if it is not local. A pull request into `release/2.0` diffed against `main` picks up every commit between the two.
+```bash
+REMOTE=$(gh repo view --json url -q .url)
+git fetch "$REMOTE" "pull/<n>/head:refs/remotes/pr/<n>" "<baseRefName>"
+BASE=$(git merge-base <baseRefOid> refs/remotes/pr/<n>)
+```
+
+If the fetch fails, say so and stop. Never review the working tree or a stale local branch in its place.
+
+`$BASE` is the merge base, never `baseRefOid` itself. The base tip carries every commit that landed upstream after the branch was cut, and a diff against it shows them reversed as part of the change. Never substitute the default branch either. A pull request into `release/2.0` diffed against `main` picks up every commit between the two.
 
 Read files at the head ref with `git show refs/remotes/pr/<n>:path/to/file`. Never open the working-tree copy, which is a different revision.
 
