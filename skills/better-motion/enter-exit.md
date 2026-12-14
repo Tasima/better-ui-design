@@ -114,7 +114,7 @@ A popover, dialog or element toggled from `display: none` has no previous style 
 }
 ```
 
-`@starting-style` and discrete `display` transitions are Baseline 2024. `overlay` is Chromium only, and browsers without support show and hide instantly.
+`@starting-style` and discrete `display` transitions are Baseline 2024, and a browser without them shows and hides the element instantly. A browser without `overlay` still runs the exit, but the element leaves the top layer as it starts and can fade behind other content.
 
 ## Origin from the trigger
 
@@ -132,7 +132,7 @@ The popup scales from the side its trigger sits on. Positioning libraries publis
 }
 ```
 
-Radix names the variable after the component, as in `--radix-dropdown-menu-content-transform-origin` and `--radix-tooltip-content-transform-origin`. Without a library, set it by hand, such as `transform-origin: top left` for a menu that opens below the left edge of its button.
+Radix names the variable after the component, as in `--radix-dropdown-menu-content-transform-origin` and `--radix-tooltip-content-transform-origin`. Without a library, set it by hand, such as `transform-origin: top left` for a menu that opens below the left edge of its button. `transform-origin` has no logical keywords, so override it under `:dir(rtl)` with `top right`.
 
 ## Menus opened all day
 

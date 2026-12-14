@@ -34,8 +34,6 @@ In Tailwind 4, `transition-transform` covers `transform, translate, scale, rotat
 
 `will-change` promotes an element to its own compositing layer ahead of time. Without it the browser promotes when the animation starts, and that one-time promotion can stutter on the first frame. Each extra layer costs memory, so never add it preemptively.
 
-The same promotion can also move the element by `1px`–`2px` on the first or last frame, most visibly in Safari on iOS. `will-change: transform` keeps the layer for the whole animation and removes the jump.
-
 ```css
 /* Good: names the property that animates */
 .animated-card {

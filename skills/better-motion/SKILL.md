@@ -15,15 +15,13 @@ The values come in two kinds. The press scale, the icon cross-fade, the stagger 
 
 Keep the project's motion library, tokens and curves, and match its motion language wherever no principle here gives a value. A deliberate and consistent project convention is a preference and not a finding. That covers a value too, so a project that presses to `0.95` on every button keeps it. The same detail done two ways within the project is a finding.
 
-The reduced-motion requirement, pause controls and the single-pointer alternative to a drag belong to `better-accessibility`. Surfaces, icon weight and color and hover gating belong to `better-ui`. The layout an animation moves between belongs to `better-layout`.
+The reduced-motion requirement, pause controls and the single-pointer alternative to a drag belong to `better-accessibility`. Surfaces, icon weight and color and hover gating belong to `better-ui`. The layout an animation moves between belongs to `better-layout`. The rule that motion is never the only cue for a state change belongs to `better-interface`.
 
 ## How often it is seen decides whether it moves
 
 Keystrokes, row hovers and the content behind a tab change instantly, or with a transition of `150ms` or less on `opacity` or `background-color`. A tab's indicator may still travel between tabs. See [transitions.md](transitions.md#high-frequency-motion).
 
 A menu people open many times a day skips its opening animation and animates only as it closes. A context menu and a command menu count, and a menu on a settings page does not. Reserve expressive motion for infrequent moments such as a view's first load, a success state or an empty state.
-
-Every animated state change also leaves a static cue in the form of a color, icon or label. Motion is never the only feedback channel.
 
 ## Transitions, not keyframes, for interactive state
 
@@ -45,7 +43,7 @@ An exit runs shorter than its enter, so a dropdown that opens in `250ms` closes 
 
 Enters, exits and state changes take `ease-out`. Loading indicators and other continuous loops take `linear`. A sheet opening, a shape morphing, a drag settling and a slider thumb take a spring, because they imitate a physical object.
 
-A color or opacity change never takes a spring, since nobody can see the difference. CSS has no practical spring. Without a motion library, stand in with `cubic-bezier(0.2, 0, 0, 1)` at the same duration.
+A color or opacity change never takes a spring, since nobody can see the difference. Without a motion library, approximate the spring with a `linear()` easing sampled from its curve, or stand in with `cubic-bezier(0.2, 0, 0, 1)` at the same duration.
 
 ## Springs take a duration and no bounce
 
@@ -100,7 +98,7 @@ A tab's icon swap and the actions a row reveals on hover fall under **How often 
 
 Motion animates between two elements that share a `layoutId`, even when they render in different places with different sizes. Give each pair its own id. Unrelated elements that share one, such as list rows or two tab groups, animate into each other.
 
-The two may be mounted together. Where the origin stays on the page, as a card does behind its dialog, Motion cross-fades them. Wrap the new element in `AnimatePresence` so it animates back to the origin on close.
+Where the origin stays mounted, as a card does behind its dialog, wrap the new element in `AnimatePresence` so it animates back on close.
 
 Leave `initial` and `exit` off an element with a `layoutId`, because they run during the move. Pass a value that differs between the two states, such as `borderRadius`, through `animate` and never a class. See [layout-animation.md](layout-animation.md).
 
@@ -116,19 +114,19 @@ A child that swaps for another carries a `key` that changes with the state, beca
 
 ## Measure the content to animate height
 
-A container whose content changes stays at `height: auto` on both sides, so it snaps to the new size. Measure an inner wrapper with a `ResizeObserver` and animate the outer element to that number.
+A container whose content changes stays at `height: auto` on both sides, so it snaps to the new size. Measure an inner wrapper with a `ResizeObserver` and animate the outer element to that number, falling back to `"auto"` while the measurement is still `0`.
 
-The measuring `ref` goes on the inner wrapper, never on the element whose height animates. The measurement is `0` until the content mounts, so give the first state a fixed height. Skip the animation where the content changes on every keystroke, such as a results list. See [layout-animation.md](layout-animation.md#animated-height).
+The measuring `ref` goes on the inner wrapper, never on the element whose height animates. The outer element clips with `overflow: clip`, or the content spills out while it shrinks. Skip the animation where the content changes on every keystroke, such as a results list. See [layout-animation.md](layout-animation.md#animated-height).
 
 ## A drag ends where you decide
 
 A row that snaps open and closed sets `dragMomentum={false}`, so it lands on a snap point and never where velocity throws it. Set `dragConstraints` to the outermost snap points and `dragElastic` to `0.05`. On release, animate to the nearest snap point with a spring. The commit threshold is half the distance to that point. See [drag.md](drag.md).
 
-Prefer Motion's gesture props over hand-wired pointer events. `whileTap` also fires on the Enter key, and `whileHover` ignores touch. The table is in [drag.md](drag.md#gesture-props).
+Prefer Motion's gesture props over hand-wired pointer events. The table is in [drag.md](drag.md#gesture-props).
 
 ## Gate motion behind the reduced-motion preference
 
-`better-accessibility` owns the requirement. Where a recipe in the reference files shows only the full-motion form, add this gate when you use it. A global reduced-motion reset in the project's stylesheet counts as the gate for CSS transitions and animations. It never reaches a Motion component, which needs `MotionConfig` or `useReducedMotion()`. Run movement, blur and entrance or exit scale only under `prefers-reduced-motion: no-preference`. The press scale stays, because it is brief feedback and not travel. Under reduced motion, replace them with an opacity cross-fade rather than removing the element instantly. Recipes for CSS, Tailwind and Motion are in [transitions.md](transitions.md#reduced-motion-fallback).
+`better-accessibility` owns the requirement. Where a recipe in the reference files shows only the full-motion form, add this gate when you use it. A global reduced-motion reset in the project's stylesheet counts as the gate for CSS transitions and animations only where it spares `opacity` and loading indicators. A reset that zeroes every duration also kills the cross-fade and the spinners, and that is a finding. No stylesheet reset reaches a Motion component, which needs `MotionConfig` or `useReducedMotion()`. Run movement, blur and entrance or exit scale only under `prefers-reduced-motion: no-preference`. The press scale stays, because it is brief feedback and not travel. `MotionConfig reducedMotion="user"` makes a `whileTap` scale jump without easing, so give the button the CSS press scale where that matters. Under reduced motion, replace them with an opacity cross-fade rather than removing the element instantly. Recipes for CSS, Tailwind and Motion are in [transitions.md](transitions.md#reduced-motion-fallback).
 
 ## Suppress transitions on theme switch
 
@@ -140,7 +138,7 @@ Name the exact properties, as in `transition-property: scale, opacity`, and neve
 
 ## will-change fixes a jump you have seen
 
-Add `will-change` only after you see the first frame stutter, or the element shift by `1px`–`2px` as its animation starts or settles. That shift shows most in Safari on iOS. Name the property you animate: `scale` for `scale`, `transform` for `transform`. Limit it to transform properties, `opacity` and `filter`, and never use `all`. See [performance.md](performance.md#use-will-change-sparingly).
+Add `will-change` only after you see the first frame stutter, or the element shift by `1px`–`2px` as its animation starts or settles. That shift shows most in Safari on iOS. Name the property you animate: `scale` for `scale`, `transform` for `transform`. Motion writes `x`, `y` and `scale` into `transform`, so a Motion element takes `will-change: transform`. Limit it to transform properties, `opacity` and `filter`, and never use `all`. See [performance.md](performance.md#use-will-change-sparingly).
 
 ## Load only the Motion features in use
 
@@ -162,7 +160,8 @@ Speed hides flaws. Replay every animation you built or changed at a tenth of its
 | A spring on a transition that changes only color or opacity | `ease-out` with a duration |
 | A modal or panel entering from a `scale` below `0.98` | `0.98` |
 | A popup anchored to a trigger with no `transform-origin`, or `origin-center` | The library's origin variable |
-| An exit with the same duration and distance as its enter | `150ms` and a fixed `12px` |
+| `@starting-style`, `data-starting-style` or `initial=` on a context menu or command menu | Animate only the ending state |
+| `exit=` set to the same values as `initial` with no shorter `transition`, outside an icon cross-fade | `150ms` and a fixed `-12px` |
 | `opacity: 0` in a base rule that only an `animation` reveals | Hidden state in the `from` keyframe, `animation-fill-mode: both` |
 | `translate`, `filter`, `motion.*`, `m.*` or a `scale` other than the press with no `prefers-reduced-motion`, `motion-safe:`, `MotionConfig` or global guard | Gate it and cross-fade opacity under reduced motion |
 | A `motion.*` or `m.*` element whose only guard is a stylesheet reset | `MotionConfig reducedMotion="user"` |
@@ -173,6 +172,9 @@ Speed hides flaws. Replay every animation you built or changed at a tenth of its
 | `initial` or `exit` props on a `layoutId` element | Remove them, and keep `AnimatePresence` only where the origin stays mounted |
 | A child of `AnimatePresence` that swaps for another with no `key` | Key it by the state |
 | `height: "auto"` animated on a container whose children swap | The measured height |
+| A literal pixel number in an animated `height` | `bounds.height \|\| "auto"` |
+| `animate={{ height` on an element with no `overflow-clip`, `overflow-hidden` or `overflow: clip` | `overflow: clip` |
+| `transition-duration: 0.01ms` or `animation: none` on `*` under `prefers-reduced-motion: reduce` | Scope the reset to movement, sparing `opacity` and spinners |
 | A measuring `ref` on the element whose height animates | An inner wrapper |
 | A snapping drag with `dragMomentum` left on | `dragMomentum={false}` |
 | `layoutId` or `drag` under `LazyMotion features={domAnimation}` | `domMax` |

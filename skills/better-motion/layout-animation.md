@@ -81,8 +81,6 @@ Render the indicator only inside the active tab and let the shared id carry it a
 </div>
 ```
 
-Two tab groups on one page need two different ids.
-
 ### Card to dialog
 
 The card and the dialog popup are separate components that share a `layoutId`, and the card stays mounted behind the dialog. Motion cross-fades two mounted elements that share an id. `AnimatePresence` keeps the popup in the DOM on close until it has animated back to the card:
@@ -125,12 +123,12 @@ The outer element animates to a measured number and the inner wrapper is what ge
 ```tsx
 const [ref, bounds] = useMeasure({ offsetSize: true });
 
-<motion.div animate={{ height: step === "default" ? 388 : bounds.height }}>
+<motion.div animate={{ height: bounds.height || "auto" }} className="overflow-clip">
   <div ref={ref}>{content}</div>
 </motion.div>
 ```
 
-`bounds.height` is `0` until the content mounts and is measured. A dialog that opens on a measured height therefore grows from nothing, which is why the first state above takes a fixed number.
+`bounds.height` is `0` until the content mounts and is measured, so `"auto"` holds the natural height until then and nothing grows from zero. A fixed first height clips the content once text wraps differently or the page zooms. `overflow-clip` hides the content that would spill while the box shrinks, without making the box scrollable.
 
 Where the project has no measuring hook, this one is enough:
 

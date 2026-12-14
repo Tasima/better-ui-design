@@ -40,16 +40,15 @@ Where the icon jumps a pixel as the swap starts or settles, add `will-change: tr
 
 ## CSS, both icons in the DOM
 
-Both icons stay mounted in one grid cell, so enter and exit both animate and the larger icon sets the size. The `motion-reduce:` classes leave only the opacity fade under reduced motion.
+Both icons stay mounted in one grid cell, so enter and exit both animate and the larger icon sets the size. Scale and blur sit behind `motion-safe:`, so under reduced motion only the opacity fade runs.
 
 ```tsx
 const layer = cn(
   "[grid-area:1/1] transition-[opacity,filter,scale] duration-300",
-  "ease-[cubic-bezier(0.2,0,0,1)]",
-  "motion-reduce:scale-100 motion-reduce:blur-[0px]"
+  "ease-[cubic-bezier(0.2,0,0,1)]"
 );
-const shown = "scale-100 opacity-100 blur-[0px]";
-const hidden = "scale-[0.25] opacity-0 blur-[4px]";
+const shown = "opacity-100 motion-safe:scale-100 motion-safe:blur-[0px]";
+const hidden = "opacity-0 motion-safe:scale-[0.25] motion-safe:blur-[4px]";
 
 function IconButton({ isActive, ActiveIcon, InactiveIcon }) {
   return (

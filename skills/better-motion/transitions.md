@@ -155,9 +155,14 @@ That covers the OS-level change. An in-app toggle needs the same steps around it
 
 ```css
 /* Good: high-frequency hover gets a minimal transition */
-.row:hover {
-  background-color: var(--surface-hover);
+.row {
   transition: background-color 100ms ease-out;
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background-color: var(--surface-hover);
+  }
 }
 
 /* Bad: every hover replays a full entrance */
@@ -183,4 +188,6 @@ The opacity fade runs for everyone, and movement, scale and blur join it only wi
 }
 ```
 
-In Tailwind, prefix movement, scale and blur utilities with `motion-safe:`. In Motion, wrap the app in `<MotionConfig reducedMotion="user">`. It turns off transform and layout animations under the preference and keeps opacity. Blur still runs there, so branch on `useReducedMotion()` where a recipe animates `filter`.
+In Tailwind, prefix movement, scale and blur utilities with `motion-safe:`, as in `motion-safe:transition-transform motion-safe:hover:-translate-y-1`. In Motion, wrap the app in `<MotionConfig reducedMotion="user">`. It turns off transform and layout animations under the preference and keeps opacity. Blur still runs there, so branch on `useReducedMotion()` where a recipe animates `filter`.
+
+Smooth scrolling jumps instead under the preference. Set `scroll-behavior: smooth` only inside the `no-preference` query, or use `motion-safe:scroll-smooth`, and pass `behavior: "auto"` to `scrollIntoView()` when `useReducedMotion()` is true.

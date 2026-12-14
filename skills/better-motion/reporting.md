@@ -2,7 +2,7 @@
 
 The severity ladder and format for a standalone review. `better-interface` replaces both when it orchestrates.
 
-**Severity.** `HIGH` breaks an interaction, as a keyframe toggle that cannot reverse or a drag that lands between snap points does. Two of `better-interface`'s escalation triggers land here and are `HIGH` on sight. One is motion that ignores `prefers-reduced-motion`, and the other is a state change carried by motion alone. `MEDIUM` is motion that gets in the way or visibly glitches, such as an animated high-frequency interaction, a snapping height or content that pops mid-transition. `LOW` is an isolated value that misses an exact rule or sits far from its starting point. Blur left running under the reduced-motion preference is `LOW` too.
+**Severity.** `HIGH` breaks an interaction, as a keyframe toggle that cannot reverse or a drag that lands between snap points does. Two of `better-interface`'s escalation triggers land here and are `HIGH` on sight. One is motion that ignores `prefers-reduced-motion`, and the other is a state change carried by motion alone. `MEDIUM` is motion that gets in the way or visibly glitches, such as an animated high-frequency interaction, a snapping height or content that pops mid-transition. `LOW` is an isolated value that misses an exact rule or sits far from its starting point. An animated blur that ignores the preference falls under the first trigger. Only a static blur left on under it is `LOW`.
 
 **Format.** Group findings under the principle each violates, ordered by severity, one row per root cause listing every location it appears in:
 
