@@ -6,12 +6,14 @@ Do not use a markdown-converting fetch for this. It strips exactly what you came
 
 ```bash
 cd "$(mktemp -d)" && pwd
-curl -sL --max-time 25 "$URL" -o page.html
+curl -sL --max-time 25 -w '%{http_code}\n' "$URL" -o page.html
 wc -c page.html
 grep -oE 'href="[^"]*\.css[^"]*"' page.html | sed 's/href="//;s/"$//' | sort -u
 ```
 
-Append each stylesheet to `style.css` with `curl -sL "$HREF" >> style.css`, resolving protocol-relative and root-relative hrefs against the page's origin first. Where the shell does not keep its directory between calls, `cd` into the printed path before each block below.
+Append each stylesheet to `style.css` with `curl -sL "$HREF" >> style.css`, resolving protocol-relative and root-relative hrefs against the page's origin first. Append the inline styles with `sed -n '/<style/,/<\/style>/p' page.html >> style.css`, since critical CSS often lives only there. Then fetch every `@import` that `grep -oE '@import[^;]+' style.css` lists the same way. Where the shell does not keep its directory between calls, `cd` into the printed path before each block below.
+
+A status other than 200, or a body with an empty root element and only scripts, means the fetch got a block page or a client-rendered shell. Say so and ask for a screenshot rather than explaining an empty page.
 
 ## Utility CSS is self-describing
 

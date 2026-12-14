@@ -1,14 +1,17 @@
 ---
 name: explain-interface
 description: Explains how a website, a visual effect or an animation was built, from a live URL or a screenshot.
-disable-model-invocation: true
 ---
 
 # Explain interface
 
 This skill answers how something on the web was built. `/explain-interface how the gradient on example.com was built` finds the layers producing that gradient and explains what each one contributes.
 
-It explains rather than judges. There is no verdict, because how someone else built their interface is not a finding. Reviewing against a standard is `interface-review` and `better-interface`, and exploring alternatives for your own is `variant`. Name what you find in the vocabulary of the domain skill that owns it, such as `better-typography` for type or `better-colors` for palette.
+Reviewing against a standard is `better-interface`, and exploring alternatives for your own is `variant`. Name what you find in the vocabulary of the domain skill that owns it, such as `better-typography` for type or `better-colors` for palette.
+
+## Explain, never judge
+
+There is no verdict, because how someone else built their interface is not a finding. Report the values you measure, never how they compare against a domain skill's thresholds.
 
 ## Scope to the question
 
@@ -37,7 +40,7 @@ Use both where the question is worth it. Prefer the browser when:
 - Several rules match and you need the one that won.
 - The answer depends on motion.
 
-The `chrome-devtools-mcp` server is the easiest browser to add. Its `evaluate_script` takes a function, so every recipe in this skill is written as `() => { ... }`. Pass the same function to Playwright's `page.evaluate`, or call it in the console. The server also has `resize_page` and `take_screenshot` for another width, `list_network_requests` for what is served and `performance_start_trace` for a stutter.
+The `chrome-devtools-mcp` server is the easiest browser to add. Its `evaluate_script` takes a function, so every recipe in this skill is written as `() => { ... }`. Pass the same function to Playwright's `page.evaluate`, or call it in the console. The server opens the URL with `navigate_page` and also has `resize_page` and `take_screenshot` for another width, `list_network_requests` for what is served and `performance_start_trace` for a stutter.
 
 Never kill a browser you did not start. A `pkill` pattern matching `chrome` takes down the MCP's own browser and every session attached to it, so quit the process you launched by its pid.
 

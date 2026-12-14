@@ -20,6 +20,7 @@ Search by property signature, not by guessing the element. You rarely know the m
   for (const el of document.querySelectorAll('*')) {
     for (const pseudo of [null, '::before', '::after']) {
       const s = getComputedStyle(el, pseudo);
+      if (pseudo && (s.content === 'none' || s.content === 'normal')) continue; // no box is generated
       const found = {};
       for (const p of PROPS) {
         const v = p === 'maskImage' ? (s.maskImage || s.webkitMaskImage) : s[p];

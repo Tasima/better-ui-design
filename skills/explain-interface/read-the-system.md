@@ -129,7 +129,7 @@ Sorted by usage, so the body size usually comes first and the one-offs last. Der
 }
 ```
 
-Find the base unit that divides most values. Then measure the gap between groups against the gap within one. `better-layout` sets the yardstick at 2× or more for space to carry the grouping on its own.
+Find the base unit that divides most values. Then report the gap between groups as a multiple of the gap within one.
 
 ## Radii, shadows, borders
 
