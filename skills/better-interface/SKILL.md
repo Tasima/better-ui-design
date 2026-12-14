@@ -29,7 +29,7 @@ When the scope is too large to inspect credibly, narrow it to one complete flow.
 
 A request naming a branch, pull request, commit range or uncommitted changes is a change review. Say so and ask the user to run `interface-review`, which is user-invoked and cannot be started from here. Never resolve a change scope yourself, because a guessed diff gives the report a scope nobody can check.
 
-When `interface-review` hands a review back, apply everything below to it. The cap and the verdict cover `Introduced` and `Regression` findings only, so a change whose only findings are `Pre-existing` is an `Approve`.
+When `interface-review` hands a review back, apply everything below to it with two exceptions. Its scope block stands in for **Resolve the scope first**, and its rule on rendered verification replaces **Verify what can be verified**. The cap and the verdict cover `Introduced` and `Regression` findings only, so a change whose only findings are `Pre-existing` is an `Approve`.
 
 ## 3. Recon before judgment
 
@@ -51,7 +51,7 @@ Load every owning skill below and complete each domain review before consolidati
 6. `better-ui`
 7. `better-motion`
 
-From each, take its principles, its references and its verification checks. Its severity ladder and its format are for standalone use; the ones in this file replace them.
+From each, take its principles, its references and its verification checks. Its severity ladder and its format are for standalone use. **Rank by user impact** and [review-format.md](review-format.md) replace them.
 
 If an owning skill is unavailable, mark that domain `Not reviewed`, name it and continue with the rest. Do not recreate its rules from memory, substitute a neighbour or claim holistic coverage.
 
