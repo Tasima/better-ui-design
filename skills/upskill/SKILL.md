@@ -55,7 +55,7 @@ Prefer a tool the project already has over a new one. Prefer an installed skill 
 
 Session logs hold pasted secrets, customer details and unreleased work. Treat them as the most sensitive files on the machine:
 
-- Keep every working file in `.upskill/` at the project root. List `.upskill/` in `.git/info/exclude`.
+- Keep every working file in `.upskill/` at the project root. Append `.upskill/` to the file `git rev-parse --git-path info/exclude` prints.
 - Replace keys, tokens and email addresses with a marker as you write the working files, before any reader sees them.
 - Never quote a prompt that carries a customer's words. Describe it instead.
 - Send no history to an outside service. Subagents of this session count as local work.

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { lint, punctuationProblems, sentences, staleSupportProblems } from "./lint.mjs";
+import { duplicateTopLevelKeys, lint, punctuationProblems, sentences, staleSupportProblems } from "./lint.mjs";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -47,7 +47,14 @@ test("browser support claims", () => {
   assert.equal(count("Use `Safari 18+` in code."), 0);
 });
 
+test("duplicate top-level JSON keys", () => {
+  assert.deepEqual(duplicateTopLevelKeys('{"version": "1.0.0", "version": "1.0.1"}'), ["version"]);
+  assert.deepEqual(duplicateTopLevelKeys('{"a": {"name": "x"}, "b": {"name": "y"}, "c": "name"}'), []);
+});
+
 const cases = [
+  ["a manifest with two version keys", ".claude-plugin/plugin.json", (t) => t.replace(/("version": "[^"]+",)/, '$1\n  "version": "0.0.1",'), /duplicate key "version"/],
+  ["a literal exclude path", "skills/afk/SKILL.md", (t) => `${t}\nList it in \`.git/info/exclude\`.\n`, /git rev-parse --git-path info\/exclude/],
   ["a description that drifts from its README line", "skills/better-ui/SKILL.md", (t) => t.replace("Polishes surfaces", "Polishes all surfaces"), /line for "better-ui" must read/],
   ["a name that drifts from its directory", "skills/break/SKILL.md", (t) => t.replace("name: break", "name: breaks"), /must match directory/],
   ["one half of the user-invoked switch", "skills/break/SKILL.md", (t) => t.replace("disable-model-invocation: true\n", ""), /must be set together/],

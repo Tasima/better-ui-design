@@ -13,7 +13,7 @@ OUT="$DESKTOP/viewport-audit/<project>-$(date +%F)"
 mkdir -p "$OUT"
 ```
 
-`<project>` is the name of the repository's directory. On Windows the desktop is `%USERPROFILE%\Desktop`, or the OneDrive desktop when that folder is redirected. Where `$HOME/Desktop` does not exist, which is common in a container or on a remote machine, use `viewport-audit/<project>-<date>/` at the project root. List `viewport-audit/` in `.git/info/exclude` and say where the evidence went. Where the folder for today already exists, add `-2` to the name instead of overwriting it.
+`<project>` is the name of the repository's directory. On Windows the desktop is `%USERPROFILE%\Desktop`, or the OneDrive desktop when that folder is redirected. Where `$HOME/Desktop` does not exist, which is common in a container or on a remote machine, use `viewport-audit/<project>-<date>/` at the project root. Append `viewport-audit/` to the file `git rev-parse --git-path info/exclude` prints and say where the evidence went. Where the folder for today already exists, add `-2` to the name instead of overwriting it.
 
 Only evidence goes in this folder. The screens captured for the look, the scripts and the notes are working files. They stay in the system temp directory, or in the scratch directory the harness provides.
 

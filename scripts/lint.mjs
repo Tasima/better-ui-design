@@ -34,6 +34,30 @@ const SHARED_CONTRAST_ROWS = [
   { files: ["skills/better-accessibility/SKILL.md", "skills/better-colors/contrast.md"], pattern: /\|[^|\n]*UI component[^|\n]*\|\s*3:1\s*\|/ },
 ];
 
+// JSON.parse keeps the last of two equal keys, so a merge that leaves both
+// passes every parsed check. Read the raw text instead.
+export function duplicateTopLevelKeys(text) {
+  const seen = new Set();
+  const dupes = [];
+  let depth = 0;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === "{" || c === "[") depth++;
+    else if (c === "}" || c === "]") depth--;
+    else if (c === '"') {
+      let j = i + 1;
+      while (j < text.length && text[j] !== '"') j += text[j] === "\\" ? 2 : 1;
+      const key = text.slice(i + 1, j);
+      i = j;
+      if (depth === 1 && /^\s*:/.test(text.slice(j + 1))) {
+        if (seen.has(key)) dupes.push(key);
+        seen.add(key);
+      }
+    }
+  }
+  return dupes;
+}
+
 export function parseFrontmatter(text) {
   const match = text.match(/^---\n([\s\S]*?)\n---\n/);
   if (!match) return null;
@@ -166,6 +190,9 @@ export function lint(root, { baseRef } = {}) {
   const skillNames = readdirSync(skillsDir).filter((n) => statSync(join(skillsDir, n)).isDirectory());
   const readme = read("README.md");
 
+  for (const f of [".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "opencode.json"]) {
+    for (const key of duplicateTopLevelKeys(read(f))) fail(f, `duplicate key "${key}". JSON.parse keeps only the last one`);
+  }
   const plugin = JSON.parse(read(".claude-plugin/plugin.json"));
   const marketplace = JSON.parse(read(".claude-plugin/marketplace.json"));
   if (plugin.name !== "interfaces") fail(".claude-plugin/plugin.json", 'name must be "interfaces"');
@@ -322,6 +349,9 @@ function lintProse(file, content, fail, { sentenceLength = true } = {}) {
   }
   for (const p of punctuationProblems(content)) fail(file, `${p.message} (prose line ${p.line})`);
   for (const p of staleSupportProblems(content)) fail(file, `${p.message}. Say what browsers without it get (prose line ${p.line})`);
+  if (content.includes(".git/info/exclude")) {
+    fail(file, "names `.git/info/exclude`, which is a file path only outside a linked worktree. Use the path `git rev-parse --git-path info/exclude` prints");
+  }
   for (const h of headingProblems(content)) fail(file, h);
 }
 

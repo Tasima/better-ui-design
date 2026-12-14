@@ -58,7 +58,7 @@ The person comes back to choices, not to cleanup:
 
 ## Notes that outlive the conversation
 
-A run of hours outlives its context, and a run that stops early should still leave something. Keep the run's notes in `.afk/<date>.md` at the root of the person's checkout. They hold every idea with its evidence and status. They also hold each decision made for the person. List `.afk/` in `.git/info/exclude` so the notes never reach a commit. Update the file after every step and write the report from it.
+A run of hours outlives its context, and a run that stops early should still leave something. Keep the run's notes in `.afk/<date>.md` at the root of the person's checkout. They hold every idea with its evidence and status. They also hold each decision made for the person. Append `.afk/` to the file `git rev-parse --git-path info/exclude` prints, which also works in a linked worktree, so the notes never reach a commit. Update the file after every step and write the report from it.
 
 ## 1. Check the tools before they leave
 
