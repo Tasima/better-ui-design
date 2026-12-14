@@ -1,6 +1,6 @@
 # Token naming
 
-Naming is what makes a palette usable by anyone who did not build it. For which ramps exist and what each step does, see [palette-structure.md](palette-structure.md).
+For which ramps exist and what each step does, see [palette-structure.md](palette-structure.md).
 
 ## Two tiers
 
@@ -30,11 +30,13 @@ A system is complete when every role below has a token. Build against this list 
 | --- | --- |
 | Surfaces | page background, surface, raised (menus, popovers), sunken (inputs, wells), overlay scrim |
 | Text | primary, secondary, disabled, inverse, on-accent |
-| Borders | subtle, default, strong, focus ring, separator |
-| Accent | subtle background, border, solid, solid hover, text |
+| Borders | subtle, default, strong, separator |
+| Accent | subtle background, border, solid, solid hover, text, focus ring |
 | Status | per status shipped: subtle background, border, solid, text |
 
 Separator and border are separate roles even when they share a value today. A separator divides content; a border encloses a control. They diverge the first time someone restyles inputs, and a system that conflated them gets untangled at that moment.
+
+Point the focus ring at the accent solid, the step that reaches 3:1 against the page, never at a border step.
 
 ## Naming grammar
 
@@ -90,6 +92,10 @@ Tailwind v4 generates utilities from `@theme`, so names declared there become th
 
 That yields `bg-accent-solid` and `text-text-secondary` alongside `bg-blue-600`. Tailwind prefixes every `--color-*` name with the utility, so a `text-` token doubles. Accept the doubling, or follow the convention the project already uses. Both tiers are reachable, so the discipline is a convention rather than a constraint. Templates use the semantic utilities, and a raw `bg-blue-600` in a component is the thing to flag.
 
-Repoint semantics for dark mode in a `.dark` block outside `@theme`. Leave the `@theme` block without `inline`, so utilities read the semantic variable at render time.
+Repoint semantics for dark mode in a `.dark` block outside `@theme`. Leave the `@theme` block without `inline`, so utilities read the semantic variable at render time. For `dark:` utilities to follow the same class, declare the variant once:
+
+```css
+@custom-variant dark (&:where(.dark, .dark *));
+```
 
 Opacity modifiers work on either tier, as in `bg-accent-solid/50`. But a color carrying alpha cannot be contrast-checked against a static background, because what it renders depends on what sits behind it. Use solid tokens for anything with text on it.

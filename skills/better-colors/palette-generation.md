@@ -17,7 +17,7 @@ A brand color that fails contrast behind white text is still the brand color, ju
 Properties of the finished ramp, checkable against any output in any notation:
 
 - **Lightness changes steadily, measured in OKLCH `L`.** HSL lightness is not perceptual, and evenly spaced HSL values bunch at one end.
-- **Hue is constant end to end.** Every step is recognisably the same color. A wandering hue reads as two colors blended and will not sit correctly against a neutral built on a different hue.
+- **Hue holds end to end.** Every step is recognisably the same color, within about `15°` of OKLCH hue. A wandering hue reads as two colors blended. Yellows and oranges are the exception. Their dark steps turn toward orange on purpose, because a dark yellow at constant hue reads olive. Tailwind's yellow runs from about `102°` to `54°`.
 - **Vividness peaks in the middle and falls off at both ends.** The lightest and darkest steps are nearly neutral; the middle carries the color. Holding full vividness into the extremes gives a `50` that glows and a `950` like ink spilled on the brand.
 - **Steps are finer at the light end.** Light backgrounds need finer distinctions than dark ones. Keep `50`–`200` about `0.04`–`0.05` apart in OKLCH `L` and mid-ramp steps about `0.07`–`0.10`. Even spacing across the whole range leaves too few pale steps, so `100` is already too dark for a subtle surface.
 - **No two adjacent steps are indistinguishable.** Adjacent steps less than `0.03` apart in OKLCH `L` mean the ramp has more steps than decisions. Drop one.
@@ -61,7 +61,7 @@ For comparison, Tailwind's blue ramp has the finer light end the generated one l
 
 With an accent plus status ramps, the ramps must agree step for step. `red-500` and `blue-500` should read as equally bright and vivid, or a red button looks heavier than a blue one at the same step.
 
-- **Match perceived lightness exactly.** Same step, same brightness, across every hue.
+- **Match perceived lightness.** Same step, same brightness, across every hue. Yellow and lime are the exception. At a blue's lightness they turn olive, so let them sit lighter at the same step, as Tailwind's do.
 - **Match vividness relatively, not absolutely.** Hues do not share a maximum vividness. A saturated yellow and a saturated blue are not equally far from gray, and no format makes them so. Set each ramp to the same *proportion* of what its own hue reaches.
 
 Yellows and cyans are the usual casualties, peaking much lower than reds and blues. Copy the numbers across and the warning color looks weak beside the danger one.
@@ -84,11 +84,10 @@ Swap the semantic roles first, then tune the values:
 }
 ```
 
-Three things almost always need hand-tuning after the swap:
+Two things almost always need hand-tuning after the swap:
 
 - **Vividness comes down.** A color that reads as confident on white reads as neon on near-black. Dark appearances need the accent a step or two less vivid.
 - **The dark end needs more separation.** Steps distinguishable as pale backgrounds collapse into each other as dark surfaces.
-- **Contrast does not survive the mirror.** APCA scores mirrored pairs differently, so recheck every pair in both appearances ([contrast.md](contrast.md)).
 
 ### Choosing the switching mechanism
 

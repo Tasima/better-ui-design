@@ -14,7 +14,7 @@ WCAG 2 is the standard formal conformance claims are made against.
 | Large text, at least `24px` or `18.67px` bold | 3:1 | 4.5:1 |
 | UI components and graphical objects | 3:1 | n/a |
 
-Disabled or inactive controls and logos are exempt.
+Disabled or inactive controls and logos are exempt. Placeholder text is not, so report it against 4.5:1 like any other text.
 
 ## APCA thresholds
 
@@ -29,7 +29,7 @@ Lc, Lightness Contrast, is APCA's measure of perceived contrast. These levels si
 | Solid icons and UI components | Lc 30 |
 | Non-text that only has to be discernible, such as dividers | Lc 15 |
 
-Disabled and placeholder text are not covered by a requirement. Aim for Lc 30 so they stay legible.
+Disabled text is not covered by a requirement. Aim for Lc 30 so it stays legible. Placeholder text takes the text levels above.
 
 Lc is signed. Positive means dark text on a light background, negative means light text on a dark background. Compare the absolute value against the threshold.
 

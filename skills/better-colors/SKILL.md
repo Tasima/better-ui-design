@@ -7,9 +7,11 @@ description: Builds and checks color systems by generating palettes, naming sema
 
 This skill builds and audits color systems. It generates ramps, maps their steps to roles and token names, converts notation and measures rendered contrast pairs.
 
-Never report a contrast value you did not measure, and never estimate a color you could compute. Notation, a tinted neutral and a gradient's interpolation space are project choices, not findings. A broken role mapping, a failing pair and an out-of-gamut step are findings. Perceived lightness throughout means OKLCH `L`, from `0` to `1`.
-
 Whether a pair is required to pass belongs to `better-accessibility`. Surfaces, shadows and icon color belong to `better-ui`.
+
+## Computed, not estimated
+
+Never report a contrast value you did not measure, and never estimate a color you could compute. Notation, a tinted neutral and a gradient's interpolation space are project choices, not findings. A broken role mapping, a failing pair and a custom step that clips to its neighbor's color are findings. Perceived lightness throughout means OKLCH `L`, from `0` to `1`.
 
 ## Match the project's color system
 
@@ -35,7 +37,7 @@ Never borrow a token because its value is right today. A separator used as a tex
 
 ## Hold the hue across the ramp
 
-A ramp holds one hue end to end, peaks in vividness mid-ramp and steps more finely at the light end. Build it with a color library, never by eye ([palette-generation.md](palette-generation.md)).
+A ramp holds one hue end to end, within about `15°`, peaks in vividness mid-ramp and steps more finely at the light end. Yellows and oranges may turn toward orange at the dark end, and sit lighter than other hues at the same step. Build it with a color library, never by eye ([palette-generation.md](palette-generation.md)).
 
 ## One color, one meaning
 
@@ -66,16 +68,15 @@ The space is a look, not a correctness setting. Default to `in oklab`, and reach
 | `--color-primary` and `--color-text-primary` both defined | Rename the brand token `accent` |
 | A `border` or `separator` token inside `color:`, or a `text` token inside `background:` | Add a token for the missing role |
 | `hsl(` ramp values that differ only in lightness | Rebuild with a constant perceived hue, in the project's notation |
-| `50`–`200` stepping as far apart in OKLCH `L` as mid-ramp steps do | Tighten the light end to about `0.04`–`0.05` per step |
-| One chroma or saturation number copied across every hue's ramp | Use the same proportion of each hue's own maximum |
+| `-50`, `-100` and `-200` primitives more than `0.05` apart in OKLCH `L` | Tighten the light end to about `0.04`–`0.05` per step |
+| The same `oklch(` chroma or `hsl(` saturation at one step in every hue's ramp | Use the same proportion of each hue's own maximum |
 | A status hue within `15°` of the accent hue | Move it at least `15°` away, or give the destructive action a distinct treatment |
-| Dark tokens equal to the light ramp in reverse step order | Lower the accent's chroma, widen the dark end and remeasure every pair |
+| A `.dark` block that only swaps each role to its mirrored step, `50` for `950` and `100` for `900` | Lower the accent's chroma, widen the dark end and remeasure every pair |
 | Color tokens set under both `prefers-color-scheme` and a `.dark` class | Pick one switching mechanism and use it throughout |
-| A contrast fix that changes hue and leaves lightness | Change lightness, the channel contrast responds to |
 | `prefers-contrast: more` overriding a color for both appearances in one block | Give each appearance its own increased-contrast value |
 | Text on a color with alpha, such as `/50`, `rgba(` or `color-mix(` with `transparent` | Measure the rendered result, or use a solid token |
 | `text-white` on a Tailwind `500` fill | Measure and report it; white on most `500` hues and several `600` hues fails 4.5:1 |
-| `oklch()` chroma beyond sRGB with no sRGB value declared before it | Declare the sRGB value first, then the vivid one inside `@media (color-gamut: p3)` |
+| Adjacent `oklch()` steps of a custom ramp that clip to one sRGB color, with no sRGB value declared before them | Declare the sRGB value first, then the vivid one inside `@media (color-gamut: p3)`. A framework's default palette is not a finding |
 
 ## Reporting
 

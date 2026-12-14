@@ -22,9 +22,9 @@ Most products need three kinds of ramp and nothing else:
 | Component hover | `200` | `4` |
 | Component active / selected | `200` | `5` |
 | Subtle border, separator | `200` | `6` |
-| Border, focus ring | `300` | `7` |
+| Border | `300` | `7` |
 | Hovered border | `400` | `8` |
-| Solid fill | `600` | `9` |
+| Solid fill, focus ring | `600` | `9` |
 | Solid fill hover | `700` | `10` |
 | Low-contrast text | `700` | `11` |
 | High-contrast text | `900` | `12` |
@@ -36,7 +36,7 @@ The two conventions differ in kind, not only in numbering:
 
 Match whichever the project uses. For a new system prefer Radix's model, because a role-defined step survives a theme change that a lightness-defined step does not. On Tailwind, keep `50`–`950` and put the role mapping in the semantic tier.
 
-Solid fill sits on `600` because white text on most Tailwind `500` hues fails 4.5:1. Several hues, green and amber among them, still fail at `600`, so measure the pair. The border rows are decorative edges; an input boundary or a focus ring needs 3:1, which `300` on white does not reach. Where the table repeats a step, those roles render identically. A design that needs, say, component hover and subtle border to differ needs a 12-step ramp.
+Solid fill sits on `600` because white text on most Tailwind `500` hues fails 4.5:1. In Tailwind v3, white still fails at `600` on green, emerald, teal, cyan, sky, lime, yellow, amber and orange, so measure the pair. A focus ring needs 3:1, so it takes the solid step, and `gray-300` on white measures only 1.47:1. Yellow `600` measures 2.94:1 on white, so measure the ring too. The border rows are decorative edges, and an input boundary needs a step that reaches 3:1. Where the table repeats a step, those roles render identically. A design that needs, say, component hover and subtle border to differ needs a 12-step ramp.
 
 ## Neutrals
 
@@ -59,7 +59,7 @@ Two rules govern them:
 
 ## Auditing an existing palette
 
-Before restructuring a system, inventory it. Most codebases hold several times more colors than the design has decisions.
+Before restructuring a system, inventory it.
 
 1. **Collect every literal.** Grep for hex, `rgb(`, `hsl(`, `oklch(` and the project's utility-class prefixes. Include SVG `fill` and `stroke`, chart configs and email templates.
 2. **Sort by perceived lightness within each hue family.** Duplicates surface immediately as near-identical neighbors.
