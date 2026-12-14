@@ -11,7 +11,7 @@ Hit areas and focus behavior belong to `better-accessibility`. Radius, shadows a
 
 ## Failures, not deviations
 
-Write every fix in the project's styling system. Some values here are exact. A missing `min-width: 0`, `minmax(0, 1fr)`, `flex-shrink: 0`, `viewport-fit=cover` or `dvh` is a finding wherever it lets content clip or overflow.
+Write every fix in the project's styling system. Some values here are exact. A missing `min-width: 0`, `minmax(0, 1fr)`, `flex-shrink: 0`, `viewport-fit=cover`, `dvh` or `svh` is a finding wherever it lets content clip or overflow.
 
 The spacing numbers are starting points. They apply only where the project has no spacing scale or density system; otherwise use its tokens. A finding needs a failure you can show, such as a clip, an overlap, a broken mirror or a misread group. A value that differs from these starting points is not one.
 
@@ -45,7 +45,7 @@ A toolbar of frequent peer actions, as in an editor or a data table, is the exce
 
 Every piece of off-screen or collapsed content needs a visible cue. Use the project's established cue, let the next item peek `16–32px` past the scroll edge or show a disclosure control. Recipes are in [spacing-and-adaptivity.md](spacing-and-adaptivity.md#hint-at-hidden-content).
 
-A truncated value the user needs has a way to the full text that works by pointer, keyboard and touch, such as an expand control or a detail view. A tooltip alone fails on touch, and a `title` attribute also fails on keyboard.
+A truncated value the user needs has a way to the full text that works by pointer, keyboard and touch, such as an expand control or a detail view. A tooltip alone fails on touch, and a `title` attribute also fails on keyboard. The access requirement is `better-accessibility`'s.
 
 ## Borderless controls need more clearance
 
@@ -57,11 +57,17 @@ Backgrounds and media extend to the viewport edges. Controls and text stay insid
 
 `env(safe-area-inset-*)` is non-zero only when the viewport meta includes `viewport-fit=cover`.
 
-Content scrolls beneath sticky chrome. Pad the scroll container by the chrome's height, with `scroll-padding-block-start` for a sticky header and `scroll-padding-block-end` for a sticky footer or banner. Anchored targets and focused elements then never land under it. See [spacing-and-adaptivity.md](spacing-and-adaptivity.md#content-bleeds-controls-float).
+On a phone, upright or landscape, fixed and sticky bars together stay under about a third of the viewport height, and side padding under about a third of the width. A map or media viewer with overlaid controls is the exception.
+
+Content scrolls beneath sticky chrome. Pad the scroll container by the chrome's height, with `scroll-padding-block-start` for a sticky header and `scroll-padding-block-end` for a sticky footer or banner. Anchored targets and focused elements then never land under it. Where the scroller sets no padding, give in-page anchor targets `scroll-margin-block-start` instead, never both for one header. See [spacing-and-adaptivity.md](spacing-and-adaptivity.md#content-bleeds-controls-float).
 
 ## Hold structure until it breaks
 
-Breakpoints come from the content, not device presets. Keep the expanded layout until it stops fitting, then collapse. Prefer container queries for component-level adaptation, and test the smallest and largest supported sizes first. See [spacing-and-adaptivity.md](spacing-and-adaptivity.md#hold-structure-until-it-breaks).
+Breakpoints come from the content, not device presets. Keep the expanded layout until it stops fitting, then collapse. Prefer container queries for component-level adaptation, and test the smallest and largest supported sizes first.
+
+Write media queries in `em`, such as `48em`, where the codebase allows. At a larger browser font size an `em` query switches to the narrow layout when the text needs it, and a `px` query does not.
+
+When content stops fitting, restructure it. Hiding it, shrinking its text or clipping the overflow makes it fit by losing it. See [spacing-and-adaptivity.md](spacing-and-adaptivity.md#hold-structure-until-it-breaks).
 
 ## Say which children shrink
 
@@ -89,8 +95,8 @@ Never park a critical action where resizing, zoom or scrolling clips it. Keep it
 | `overflow-wrap: break-word` or `overflow: clip` on a flex child, or `truncate` one level inside it, with no `min-width: 0` on the flex child | `min-width: 0` on the flex child |
 | `border-radius: 50%`, `rounded-full` or an `<svg>` on a flex child with no `flex-shrink: 0` | `flex-shrink: 0` on the flex item |
 | A wide `<table>` or `<pre>` with no `overflow-x: auto` wrapper | Its own scroll container, with a visible cue |
-| `width: 100vw` | `width: 100%`; `100vw` includes the scrollbar and scrolls horizontally on desktop |
-| `height: 100vh` on a full-height mobile pane | `100dvh`, which tracks the mobile browser toolbar |
+| `width: 100vw` | `width: 100%`; with classic scrollbars `100vw` includes the scrollbar and scrolls horizontally |
+| `height: 100vh` or `h-screen` on a full-height mobile pane | `100dvh` or `100svh`, which account for the mobile browser toolbar |
 | A form's submit button in a `position: fixed` bar at `bottom: 0` | The submit in the flow after the last field |
 | `height:` with a fixed length on a box holding text | `min-height`, or `max-height` with `overflow-y: auto` |
 | `@media (max-width: …)` inside a reusable component | `container-type: inline-size` on the component's parent and an `@container` query |
@@ -100,8 +106,16 @@ Never park a critical action where resizing, zoom or scrolling clips it. Keep it
 | `margin-left`, `padding-right`, `left:`, `float: left`, `text-align: left`, `ml-*` or `text-left` on mirrored UI, away from safe-area insets | The logical form, such as `margin-inline-start`, `float: inline-start` or `ms-*` |
 | `translateX`, `transform-origin` naming `left` or `right`, or `background-position: left` on mirrored UI | A `[dir="rtl"]` override; none of them has a logical form |
 | `order:`, `order-*`, `row-reverse` or `flex-row-reverse` | Reorder the DOM so source order matches visual order |
-| `truncate` or `line-clamp` whose only way to the full text is a `title` attribute | An expand control or a detail view |
+| `truncate` or `line-clamp` whose only way to the full text is a `title` attribute | An expand control or a detail view, per `better-accessibility`'s keyboard requirement |
 | `position: sticky` or `fixed` at `top: 0` or `bottom: 0` with no matching `scroll-padding-block-*` on the scroller | `scroll-padding-block-start` or `-end` set to the chrome's height |
+| `scroll-margin-block-start` on targets inside a scroller that also sets `scroll-padding-block-start` | Keep one; the two add up |
+| Several `position: fixed` or `sticky` bars visible at once at a phone width | Merge them or let one scroll away until they take under a third of the height |
+| `padding-inline`, `px-*` or `vw` side padding that is not reduced at a phone width | A smaller step at narrow widths, such as `16px` |
+| `@media` in `px`, such as `(max-width: 768px)` | The same breakpoint in `em`, such as `48em` |
+| `@media` at a device width, such as `375px`, `390px` or `414px`, where the content does not break | Move it to the width where the content stops fitting |
+| `overflow-x: hidden` or `overflow-x-hidden` on `html`, `body` or a page wrapper | Fix each element that overflows; the declaration only hides it |
+| `display: none`, `hidden` or `max-md:hidden` on content or a control under a narrow-width query | Restructure it, such as into a menu or a stacked row, so it stays reachable |
+| `zoom`, `transform: scale(` or a smaller body `font-size` under a narrow-width query | Let the content wrap or restack at its own size |
 
 ## Reporting
 

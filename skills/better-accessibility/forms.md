@@ -32,7 +32,7 @@ The complete pattern:
   aria-invalid="true"
   aria-describedby="email-error"
 />
-<p id="email-error">Enter a valid email address.</p>
+<p id="email-error">Enter an email address like name@example.com</p>
 ```
 
 - `aria-invalid="true"` on the failing field, removed once fixed.
@@ -55,9 +55,9 @@ A valid `autocomplete` token on fields about the user is a WCAG requirement (1.3
 | Card | `cc-number`, `cc-exp`, `cc-csc`, `cc-name` |
 | Login | `username`, `current-password` |
 | Signup / reset | `username`, `new-password` |
-| 2FA code | `one-time-code` |
+| 2FA code | `one-time-code`, recommended though 1.3.5 does not list it |
 
-Prefix with a section where relevant: `autocomplete="shipping street-address"`.
+Prefix with `shipping` or `billing` to tell two addresses apart, as in `autocomplete="shipping street-address"`. A `section-*` prefix, such as `section-guest1 name`, separates repeated groups of the same fields.
 
 Correct `type` and `inputmode` pick the right mobile keyboard:
 
@@ -75,4 +75,3 @@ Disable spellcheck on emails, codes and usernames: `spellcheck="false"`.
 - Keep submit enabled until the request starts. While it runs, show a spinner *beside the original label*: "Save" with a spinner, not a bare spinner. The label is what tells assistive tech which button is busy.
 - Mark the pending button `aria-disabled="true"` and ignore repeat clicks in the handler. Native `disabled` on the focused button drops focus to `<body>`.
 - Announce results. Success goes through a polite live region. On failure, focus the first invalid field, which is itself the announcement. Reserve `role="alert"` for form-level errors not tied to a field ([screen-readers.md](screen-readers.md)).
-- Warn on unsaved changes before navigation. A re-render or hydration must never reset a field's typed value or move focus out of it.

@@ -136,7 +136,7 @@ Then the findings, with a `Status` column per **Classify every finding**:
 
 | Severity | Domain | Status | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
-| HIGH | Accessibility | Regression | `src/Dialog.tsx:42` | `aria-label="Close"` removed in this change | Restore `aria-label="Close"` on the icon-only control | The close control had an accessible name before this change and no longer does |
+| HIGH | Accessibility | Regression | `src/Dialog.tsx:42` | `aria-label="Close dialog"` removed in this change | Restore `aria-label="Close dialog"` on the icon-only control | The close control had an accessible name before this change and no longer does |
 
 With no `Introduced` or `Regression` findings, omit the table and state "No actionable interface findings in this change."
 

@@ -34,10 +34,6 @@ In `forced-colors: active` (Windows High Contrast), keep the default color adjus
 
 Group focus styles with `:focus-within` when a wrapper should light up while an inner input has focus, such as a search box with an icon inside the border.
 
-## Focus not obscured
-
-Pad the scroll container with `scroll-padding-block-start` for a sticky header and `scroll-padding-block-end` for a sticky footer or cookie banner. The recipe is `better-layout`'s.
-
 ## Skip link
 
 Target `<main id="main">` and visually hide the link until focused:
@@ -60,8 +56,6 @@ Target `<main id="main">` and visually hide the link until focused:
   <main id="main">…</main>
 </body>
 ```
-
-Where the scroller sets no `scroll-padding-block-start`, give in-page anchor targets `scroll-margin-block-start`, such as `80px` under a sticky header. The two add up, so never set both for one header.
 
 ## tabindex rules
 
@@ -92,12 +86,11 @@ A combobox keeps DOM focus in its input instead. Point `aria-activedescendant` o
 
 ## Focus trapping and restoration
 
-Native `<dialog>` with `showModal()` makes everything behind it inert and closes on Escape:
+Native `<dialog>` with `showModal()` makes everything behind it inert and closes on Escape. On close it returns focus to the element that had it before opening, so it needs no restore code:
 
 ```tsx
 dialogRef.current.showModal(); // on open
-dialogRef.current.close(); // on close
-triggerRef.current?.focus(); // return focus to the element that opened it
+dialogRef.current.close(); // on close, focus returns to the opener
 ```
 
 A custom overlay that can't use `<dialog>` needs `role="dialog"`, `aria-modal="true"` and an accessible name via `aria-labelledby`. Put `inert` on everything behind it, which removes background content from the tab order and from assistive tech in one move. Render the overlay outside the inert container, in a portal or a sibling element, because `inert` on an ancestor disables the dialog too:
@@ -117,7 +110,7 @@ triggerRef.current?.focus();
 Either way:
 
 - On open, focus the first focusable element. For destructive confirmations, focus the least destructive action instead.
-- On close, return focus to the trigger, or to the nearest logical container if the trigger is gone.
+- On close, return focus to the trigger, or to the nearest logical container if the trigger is gone. A native dialog only needs the second case handled.
 
 ## Keyboard patterns (ARIA APG)
 

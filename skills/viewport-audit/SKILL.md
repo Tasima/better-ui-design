@@ -1,12 +1,12 @@
 ---
 name: viewport-audit
-description: Audits your app at every width from phone to desktop, fixes what breaks or looks awkward and saves annotated before and after screenshots to your desktop.
+description: Audits your app at every width from phone to desktop, fixes what breaks or looks awkward and saves annotated before and after screenshots to a report folder, on your desktop where there is one.
 disable-model-invocation: true
 ---
 
 # Viewport audit
 
-This skill sweeps every route of an app from a 320px phone to a wide desktop, then looks at each width where the sweep fails or the layout changes. It fixes what breaks or looks awkward there and saves an annotated before and after screenshot of each fix to the desktop.
+This skill sweeps every route of an app from a 320px phone to a wide desktop, then looks at each width where the sweep fails or the layout changes. It fixes what breaks or looks awkward there and saves an annotated before and after screenshot of each fix to a report folder, on the desktop where there is one.
 
 It owns the sweep, the evidence and the report. The rule behind each fix belongs to `better-layout`, `better-typography` or `better-accessibility`. Stress testing one component in isolation is `break`, reviewing a diff is `interface-review` and reviewing one screen across every domain is `better-interface`.
 
@@ -31,7 +31,7 @@ Leave it and report it when the remedy is a new design. A table that needs to be
 Screenshots come from the first of these that works:
 
 1. `agent-browser`, when `agent-browser --version` answers.
-2. Playwright, when the project already has it.
+2. Playwright, when the project already has `playwright` or `@playwright/test`.
 
 Install nothing. With neither, take no screenshots and follow **Without a browser, fix only what the source proves**.
 
@@ -70,8 +70,6 @@ Run the sweep on every route first. [browsers.md](browsers.md#the-sweep) holds t
 
 A failing width is where to look first. A `clamp()`, a wrapping grid or a long unbreakable string breaks in the middle of a band, where no breakpoint sits. A pass says nothing about awkward findings, such as a wrapped label or a lone card, so it never replaces looking.
 
-The sweep resizes the page in place, so the fresh loads below still matter.
-
 Load each route fresh at each viewport. A person on a phone never resized a desktop window to get there, and code that reads the width at mount only runs on load.
 
 At each one, record how far the page scrolls sideways, then capture it one viewport at a time, scrolling between captures. A full-page capture of a phone layout arrives too small to read. [browsers.md](browsers.md#what-every-capture-needs) holds the order of a capture, including how to freeze the page so two captures of one width match. Open a route's hidden states at the widths where they exist and capture those too.
@@ -94,13 +92,7 @@ Trace each finding to the line that causes it. A component that breaks on one ro
 
 Write the fix in the project's styling system, with its tokens and its existing breakpoints. A breakpoint the framework defines and the project has not used yet counts as existing. Follow the owner skill named in [checks.md](checks.md). Fix broken findings first, then awkward ones.
 
-A fix repairs the layout at the failing widths and leaves the widths that worked looking as they did. A breakpoint that moves changes the band between its old and new place, and nothing else. These hide a finding and repair nothing:
-
-- `overflow-x: hidden` on the root or a page wrapper.
-- `display: none` on content or a control that the narrow layout has no room for.
-- Smaller body or control text, `zoom` or `transform: scale()` to make content fit.
-- `maximum-scale=1` or `user-scalable=no` in the viewport meta, which `better-accessibility` forbids.
-- A new breakpoint at a device width, where the content did not ask for one.
+A fix repairs the layout at the failing widths and leaves the widths that worked looking as they did. A breakpoint that moves changes the band between its old and new place, and nothing else. A fix that hides, shrinks or clips content to make it fit repairs nothing. `better-layout`'s **Hold structure until it breaks** names those fixes, and `better-accessibility` forbids disabling zoom.
 
 A fix that adds a scroll container follows **Hint at hidden content** in `better-layout`. `better-accessibility` says what the container needs for the keyboard to scroll it.
 

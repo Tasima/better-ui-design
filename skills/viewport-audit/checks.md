@@ -18,7 +18,7 @@ Content or a control is lost. Each of these is a finding unless its last column 
 
 Name the deepest element that forces a width. An element that overflows is often stretched by one child, and removing that child in the browser's inspector, or in a throwaway evaluation, shows which.
 
-A page that carries `overflow-x: hidden` on its root can still be broken. The content is cut off instead of scrollable, which is worse. Compare the root's `scrollWidth` with its `clientWidth` to find it, fix each element the root hides and leave the declaration itself alone. Once the second pass is clean it does nothing, so say that in the final message.
+A page that carries `overflow-x: hidden` on its root can still be broken. The content is cut off instead of scrollable, which is worse. Compare the root's `scrollWidth` with its `clientWidth` to find it, and fix each element the root hides per `better-layout`'s **Hold structure until it breaks**. Leave the declaration itself alone. Once the second pass is clean it does nothing, so say that in the final message.
 
 ## Awkward
 
@@ -33,14 +33,14 @@ Often fine, so each row says when it becomes a finding.
 | A wide viewport has far more empty space on one side | `better-layout` | The page has no sidebar or panel that explains it |
 | A button or input spans most of a desktop window | `better-layout` | Nothing about its content needs the width |
 | A raster image is drawn well past the width of its source | None | It looks soft in the screenshot. The remedy is a larger file, so report it |
-| Fixed and sticky bars take about a third of the viewport height | `better-layout` | It happens on a phone, upright or landscape |
+| Fixed and sticky bars take a large share of the viewport height | `better-layout` | They pass the limit in **Content bleeds, controls float** |
 | A control is smaller than 24 by 24 CSS pixels | `better-accessibility` | The width is one a finger uses and no exception applies |
 | Text renders below 12px | `better-typography` | The size came from a viewport unit or a narrow-width rule |
 | Text sits behind an ellipsis or a line clamp | `better-layout` | Nothing leads to the full value |
 | A box scrolls sideways inside the page | `better-layout` | Nothing shows there is more to scroll to |
 | A row of items is squeezed until each holds a sliver of content | `better-layout` | Fewer columns would fit at that width |
 | A sidebar sits beside the content on a phone | `better-layout` | The content is left a narrow strip |
-| Side padding takes about a third of the width | `better-layout` | The width is a phone's |
+| Side padding takes a large share of the width | `better-layout` | It passes the limit in **Content bleeds, controls float** |
 | A heading fills most of a phone screen, or shrinks to the size of body text | `better-typography` | Its size is the desktop one or comes from a viewport unit |
 | One full-width column of oversized cards | `better-layout` | The width is a tablet's or wider and the cards would fit side by side |
 | An image fills the screen and pushes all content below the fold | `better-layout` | It grew with the viewport and nothing caps it |

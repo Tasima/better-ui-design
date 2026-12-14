@@ -110,6 +110,11 @@ html {
   scroll-padding-block-start: var(--header-height);
   scroll-padding-block-end: var(--footer-height);
 }
+
+/* Or, where the scroller sets no padding, on each anchor target. Never both */
+[id] {
+  scroll-margin-block-start: var(--header-height);
+}
 ```
 
 ## Hold structure until it breaks
@@ -124,7 +129,7 @@ A layout stops fitting where the sidebar squeezes content below its minimum meas
 }
 
 /* Bad: viewport media query breaks the card inside a narrow sidebar */
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .card { grid-template-columns: 1fr; }
 }
 ```
@@ -179,6 +184,6 @@ Where a box must cap its height, pair `max-height` with `overflow-y: auto`.
 
 Typical clip-prone spots are the bottom edge of a resizable pane, the bottom of a modal taller than the viewport and anything the on-screen keyboard covers:
 
-- Size full-height panes with `100dvh`, not `100vh`, which ignores mobile browser toolbars.
+- Size full-height panes with `100dvh` or `100svh`, not `100vh`, which ignores mobile browser toolbars.
 - Give a modal `max-height: 100dvh`, a scrolling body and an action row outside the scroll area.
 - By default the keyboard shrinks only the visual viewport, so it covers anything `position: fixed` at the bottom. Where the browser supports it, `interactive-widget=resizes-content` in the viewport meta resizes the layout instead.

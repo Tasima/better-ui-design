@@ -25,7 +25,7 @@ Use native `disabled` when a control is genuinely unavailable. Reach for `aria-d
 
 ## Visible focus rings
 
-Style `:focus-visible`, not bare `:focus`. Keyboard users get a ring and mouse users usually don't. Prefer the browser's unmodified indicator.
+Every keyboard-operable control shows a visible focus indicator (2.4.7). Style `:focus-visible`, not bare `:focus`. Keyboard users get a ring and mouse users usually don't. Prefer the browser's unmodified indicator.
 
 A custom ring needs a project focus token or another explicit color. It must reach 3:1 against every adjacent color it crosses under 1.4.11, and a ring drawn in `currentColor` gets the same check. A `2px` solid perimeter with a 3:1 change of contrast is the 2.4.13 AAA target. Never use `outline: none` without a verified replacement, and preserve system colors in forced-colors mode.
 
@@ -33,7 +33,7 @@ A focused element must never sit fully hidden behind a sticky header, footer or 
 
 ## Full keyboard support
 
-Every pointer interaction needs a keyboard path. Follow the ARIA APG patterns: Escape closes overlays, arrow keys move within composite widgets, Tab moves between widgets, Enter and Space activate buttons.
+Every pointer interaction needs a keyboard path. That includes the full text behind a truncation, which a `title` attribute or a hover-only tooltip never provides, and `better-layout` owns the recipe. Follow the ARIA APG patterns: Escape closes overlays, arrow keys move within composite widgets, Tab moves between widgets, Enter and Space activate buttons.
 
 Use only `tabindex="0"` to join the natural tab order and `tabindex="-1"` for programmatic focus. Positive values break that order. Composite widgets use roving tabindex, where the active item is `0` and every other is `-1`. Where focus must stay in an input, as in a combobox, use `aria-activedescendant` instead. Key maps per widget are in [focus-and-keyboard.md](focus-and-keyboard.md).
 
@@ -55,7 +55,7 @@ Every drag interaction needs a single-pointer alternative, such as buttons or a 
 
 Every input gets a `<label for>` or a wrapping `<label>`. A placeholder is never a label. Label and control share one hit target, with no dead zone between a checkbox and its text.
 
-Give fields about the user a valid `autocomplete` token. Add a descriptive `name` attribute, plus the `type` and `inputmode` that summon the right keyboard. Never block paste; users paste passwords and one-time codes. See [forms.md](forms.md).
+Give fields about the user a valid `autocomplete` token. Add a descriptive `name` attribute, plus the `type` and `inputmode` that summon the right keyboard. Never block paste, because users paste passwords and one-time codes. A login that blocks paste fails 3.3.8. See [forms.md](forms.md).
 
 ## Errors that announce
 
@@ -63,7 +63,7 @@ Validate on submit, never by disabling submit until the form is valid. A destruc
 
 ## Accessible names everywhere
 
-Icon-only buttons need a descriptive `aria-label`. Visible label text must appear in the accessible name. Decorative elements get `aria-hidden="true"`, never on a focusable element.
+Every control exposes a name, a role and its current state (4.1.2). Icon-only buttons need a descriptive `aria-label`. Visible label text must appear in the accessible name. Decorative elements get `aria-hidden="true"`, never on a focusable element.
 
 ## Pair color with a second cue
 
@@ -81,7 +81,7 @@ Inactive controls and logos are exempt. Use `better-colors` to measure the rende
 
 ## Honor prefers-reduced-motion
 
-Wrap movement, scale and blur in `@media (prefers-reduced-motion: no-preference)` so they are opt-in. Opacity fades, loading spinners, instant state changes and a brief press scale stay outside it. Under reduced motion, replace slides and scales with opacity cross-fades, and kill parallax and autoplay entirely. See [motion-and-zoom.md](motion-and-zoom.md).
+Movement, scale, parallax and animated blur must stop or reduce when the user asks for reduced motion. Opacity fades, loading spinners, instant state changes and a brief press scale may stay. What to gate is in [motion-and-zoom.md](motion-and-zoom.md), and the CSS and library recipes are `better-motion`'s.
 
 ## Nothing the user needs runs on a timer
 
@@ -89,9 +89,7 @@ Moving, blinking or scrolling content needs a visible pause control once it last
 
 ## Announce dynamic content
 
-Three mechanisms, three jobs. `aria-describedby` carries field-specific validation. A polite live region (`role="status"`) carries non-urgent updates not tied to a control, such as toasts and result counts. `role="alert"` carries urgent untied errors and nothing else.
-
-Repeated polite announcements need a stable empty region rendered before its text updates. Dynamically inserted alerts vary in support, so test them on the screen readers you target. See [screen-readers.md](screen-readers.md).
+A status message reaches assistive technology without taking focus (4.1.3). Field errors go through `aria-describedby`, non-urgent updates through `role="status"` and urgent untied errors through `role="alert"`. The decision order and the live-region rules are in [screen-readers.md](screen-readers.md#choosing-how-to-announce-a-change).
 
 ## Alt text by purpose
 
@@ -104,6 +102,8 @@ Use headings that describe their sections and form a coherent outline. Expose on
 ## Survive zoom and text resize
 
 Text must survive 200% resize (1.4.4), and the page must reflow at 320px width without horizontal scrolling (1.4.10). Text containers take `min-height`, not `height`, and `better-layout` owns the rest of that fix. Never set `maximum-scale=1` or `user-scalable=no` in the viewport meta. iOS input zoom is fixed with `better-typography`'s `16px` rule instead.
+
+Text must survive a user's spacing override without losing content (1.4.12). That override is line height `1.5`, paragraph spacing `2em`, letter spacing `0.12em` and word spacing `0.16em`. A fixed height or `overflow: hidden` on a text box is the usual failure.
 
 ## Before you finish
 
@@ -123,6 +123,8 @@ Text must survive 200% resize (1.4.4), and the page must reflow at 320px width w
 | `maximum-scale=1` or `user-scalable=no` | Remove it |
 | Tooltip on a natively `disabled` control | Text beside it, or `aria-disabled` so it stays focusable |
 | `onDragStart` or a drag library with no button alternative | Add a single-pointer path to the same result |
+| `onPaste` calling `preventDefault()` | Remove it and accept the pasted value |
+| A fixed `height` with `overflow: hidden` on a box holding text | Check it under the 1.4.12 spacing, and let it grow with `min-height` |
 
 ## Reporting
 

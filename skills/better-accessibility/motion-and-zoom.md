@@ -4,34 +4,14 @@
 
 ## prefers-reduced-motion
 
-Wrap animations in `@media (prefers-reduced-motion: no-preference)`, so users who asked for reduced motion get the static version without an override per animation.
+Reduced motion targets vestibular triggers, not feedback. The criterion is 2.3.3 at AAA, and motion that ignores the preference is still an escalation trigger in [reporting.md](reporting.md). The CSS, Tailwind and library recipes are `better-motion`'s.
 
-```css
-/* Good: motion is opt-in */
-.card {
-  /* static styles */
-}
-@media (prefers-reduced-motion: no-preference) {
-  .card {
-    transition: transform 200ms ease-out;
-  }
-}
-```
-
-```tsx
-// Tailwind: motion-safe / motion-reduce variants
-<div className="motion-safe:transition-transform motion-safe:hover:-translate-y-1" />
-```
-
-### What to disable vs reduce
-
-Reduced motion targets vestibular triggers, not feedback.
-
-| Disable entirely | Replace | Keep |
-| --- | --- | --- |
-| Parallax scrolling | Slide/scale/zoom transitions → opacity cross-fade | Loading spinners and progress |
-| Autoplaying video, GIFs, looping decoration | Smooth scrolling → instant jump | Instant state changes (hover color, focus ring) |
-| Spinning, large-scale movement across the screen | Auto-rotating carousels → start paused | Brief functional feedback (button press) |
+| Gate or stop | Keep |
+| --- | --- |
+| Parallax scrolling | Loading spinners and progress |
+| Autoplaying video, GIFs, looping decoration | Instant state changes, such as a hover color or a focus ring |
+| Slides, scales, zooms and spins across the screen | Brief functional feedback, such as a button press |
+| Smooth scrolling and auto-rotating carousels | Opacity fades |
 
 ## Autoplay and timed UI
 
@@ -44,4 +24,4 @@ Reduced motion targets vestibular triggers, not feedback.
 
 The 320px of 1.4.10 is a 1280px viewport at 400% zoom. Genuinely 2D content is the exception: tables, maps and code blocks scroll inside their own container.
 
-Write media queries in `rem` or `em` where the codebase allows. At a larger browser font size such a query switches to the narrow layout when the text needs it, and a `px` query does not. Breakpoint placement belongs to `better-layout`.
+Breakpoint placement and units belong to `better-layout`.
