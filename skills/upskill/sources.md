@@ -4,18 +4,18 @@ Check each path and use what exists. Formats change between versions, so read th
 
 | Harness | Prompts | Full sessions |
 | --- | --- | --- |
-| Claude Code | `~/.claude/history.jsonl`, one JSON object per line with `display`, `timestamp` in milliseconds, `project`, `sessionId` and `pastedContents` | `~/.claude/projects/<project path with slashes as dashes>/*.jsonl` |
+| Claude Code | `~/.claude/history.jsonl`, one JSON object per line with `display`, `timestamp` in milliseconds, `project`, `sessionId` and `pastedContents` | `~/.claude/projects/<project path with every character but letters and digits as a dash>/*.jsonl`. Each entry carries the working directory at `cwd` |
 | Codex | `~/.codex/history.jsonl`, with `text`, `ts` in seconds and `session_id` | `~/.codex/sessions/<year>/<month>/<day>/` and `~/.codex/archived_sessions/`. The first line of each session holds the working directory at `payload.cwd` |
 | Cursor | none in one file | `~/.cursor/projects/<project path with slashes as dashes>/agent-transcripts/<id>/<id>.jsonl`. Entries carry no date field, so use the file's modified time |
 | opencode | none in one file | `~/.local/share/opencode/` |
 
-A harness missing from this table still keeps its history somewhere under the home directory. Look for it before reporting the source as missing.
+When `CLAUDE_CONFIG_DIR` is set, Claude Code keeps both files under it in place of `~/.claude`. A harness missing from this table still keeps its history somewhere under the home directory. Look for it before reporting the source as missing.
 
 ## Matching prompts to the project
 
 Match on the project's folder name as a whole path segment, not on one exact path. A worktree, a renamed folder and a tool that manages its own checkouts each log under a different path. List the matched paths in the notes so the person can spot one that doesn't belong.
 
-Where the prompt file carries no path, as with Codex, read each session's working directory and keep the sessions that ran inside the project.
+Confirm each matched folder by the working directory its sessions record, `cwd` for Claude Code, since two paths can map to the same folder name. Where the prompt file carries no path, as with Codex, read each session's working directory and keep the sessions that ran inside the project.
 
 Prompts about this project typed inside another project's session are left out. Say so in the report when a search shows there are some.
 
