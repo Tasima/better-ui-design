@@ -6,8 +6,6 @@
 
 "Display" in a font's name does not make it a display font. SF Pro and Heldane ship a `Display` variant for large sizes and a `Text` variant for small ones. Use the variant matching the size you are setting.
 
-For numeric columns, use `tabular-nums` on the interface face before reaching for a monospace one.
-
 ## Fallback stacks for a type change
 
 When a type change is asked for, two routes. `system-ui` gives each operating system's own interface face. A commercial face such as Helvetica Now is a brand decision and still needs a fallback stack.

@@ -27,7 +27,7 @@ Browsers synthesize a weight or style the family doesn't ship, distorting the fa
 
 ## Properties over raw tags
 
-When a CSS property exists, use it. `font-weight: 650`, not `font-variation-settings: "wght" 650`. `font-variant-numeric: tabular-nums`, not `font-feature-settings: "tnum" 1`. Properties keep working when a non-variable fallback renders.
+When a CSS property exists, use it. `font-weight: 650`, not `font-variation-settings: "wght" 650`. `font-variant-numeric: tabular-nums`, not `font-feature-settings: "tnum" 1`. The `font-variant-*` properties compose, while each `font-feature-settings` declaration replaces the whole list, so a later `"ss01" 1` drops an inherited `"tnum" 1`.
 
 Leave `font-optical-sizing` at its default `auto`. Hard-code `"opsz"` only when the design deliberately decouples optical size from font size. Reserve raw tags for custom axes like `"GRAD" 80` and features with no property, like `"ss01" 1`. Axes, features and variable versus static files are in [variable-fonts-and-opentype.md](variable-fonts-and-opentype.md).
 
@@ -70,11 +70,11 @@ Keep interface text at `text-align: start`. `justify` belongs only in specific e
 
 Apply `font-variant-numeric: tabular-nums` to timers, counters, prices and numeric table columns, so every digit keeps one width and nothing shifts. Leave figures in prose proportional.
 
-## Truncate with a way back
+## Truncate with an ellipsis or a line clamp
 
 For one line, `overflow: hidden`, `text-overflow: ellipsis` and `white-space: nowrap`. For several, `display: -webkit-box`, `-webkit-box-orient: vertical`, `-webkit-line-clamp: 3` and `overflow: hidden`.
 
-A truncated value needs a way back to the full text, which `better-layout` owns.
+A truncated value needs a way back to the full text, and a flex child needs `min-width: 0` before it can truncate. Both belong to `better-layout`.
 
 ## Natural case, typographic punctuation
 
@@ -108,6 +108,10 @@ UI text can go smaller. Start inputs and menus at `14px` and captions at `13px`,
 A font size in `vw` alone ignores the reader's browser font size and does not grow with zoom. Write fluid sizes as `clamp()` with `rem` bounds and a `rem` term in the preferred value, such as `clamp(1.5rem, 1rem + 2vw, 2.25rem)`.
 
 Keep the maximum at most 2.5 times the minimum, so 200% zoom can still double the text, which `better-accessibility` requires. On a phone, a display heading steps down the scale instead of keeping its desktop size.
+
+## Text survives spacing overrides
+
+Readers can raise line height and paragraph, letter and word spacing with their own stylesheet. Text must not clip or overlap when they do, a requirement `better-accessibility` owns as WCAG 1.4.12. Never size a text box to its current line count, such as a fixed `height` around wrapping text. The fixed height itself is a `better-layout` check.
 
 ## Font smoothing on the root, if at all
 
@@ -150,12 +154,12 @@ Keep text selectable by default. `::selection` can carry brand into the reading 
 | `text-wrap: balance` or `text-balance` on a paragraph | `text-wrap: pretty` or `text-pretty` |
 | `text-align: justify` or `text-justify` in application UI | `text-align: start` |
 | `-webkit-line-clamp` without `display: -webkit-box` | Add `display: -webkit-box` and `-webkit-box-orient: vertical` |
-| A timer, counter, price or numeric column without `tabular-nums` | `font-variant-numeric: tabular-nums` |
+| A numeric `<td>`, or a class or component named for a price, count, timer or total, without `tabular-nums` | `font-variant-numeric: tabular-nums` |
 | `...`, `--` or a hyphenated range in rendered strings | `…`, an em dash or an en dash |
 | `text-decoration-skip-ink: none` | Remove it; set `text-underline-offset` or `from-font` instead |
 | `<input>`, `<textarea>` or `<select>` under `16px`, such as `text-sm` or `14px`, with no mobile override | One of the **Inputs at 16px on mobile** fixes |
 | `-webkit-font-smoothing` or `antialiased` on a component that is not a dark surface | Move it to the root |
-| Mixed-direction value such as a name, number or URL without `<bdi>` or `dir` | Wrap it in `<bdi>` |
+| A name, number or URL interpolated into a translated string, as in `{user.name}`, with no `<bdi>` or `dir` around it | Wrap it in `<bdi>` |
 | `user-select: none` or `select-none` on a layout root or text container | Remove it; keep it only on a drag or gesture surface |
 
 ## Reporting

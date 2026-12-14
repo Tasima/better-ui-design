@@ -27,11 +27,11 @@ Or tune manually:
 a {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  text-decoration-color: var(--color-gray-1000);
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
 }
 
 a:hover {
-  text-decoration-color: var(--color-gray-1200);
+  text-decoration-color: currentColor;
 }
 ```
 

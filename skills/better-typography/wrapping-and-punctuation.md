@@ -19,5 +19,5 @@ Any unit works. One `ch` is the width of the `0` in the current font, which is w
 
 ## Internationalization
 
-- **Long paragraphs align by their own language.** A one- or two-line snippet follows the surrounding UI's direction. A paragraph of three or more lines aligns to its own script instead, so an English paragraph stays start-aligned LTR even inside an RTL interface. `text-align: start` with the correct `lang` and `dir` on the paragraph element handles this.
-- **Digits keep their order.** A phone number or "541" reads identically in RTL, because the Unicode bidi algorithm keeps digit runs left to right. `<bdi>` repairs a value whose order adjacent RTL text disturbs.
+- **Long paragraphs align by their own language.** A one- or two-line snippet follows the surrounding UI's direction. A paragraph of three or more lines aligns to its own script instead, so an English paragraph stays start-aligned LTR even inside an RTL interface. `lang` does not set direction, so put `dir="auto"` on the paragraph and let `text-align: start` follow its script.
+- **Formatted numbers can reorder.** The Unicode bidi algorithm keeps a digit run left to right in RTL, but the signs, spaces and separators around it can move. A phone number or a negative amount then renders scrambled. Wrap the value in `<bdi>`, or set `dir="ltr"` on a value that is always left to right.
