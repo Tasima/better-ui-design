@@ -18,7 +18,7 @@ This is exploration, so go wide before going deep. Read every area of the produc
 
 A request that names a focus changes what wide means. Given one page, one feature or a piece of work in progress, explore every angle of it and leave the rest of the product alone.
 
-Stop only when the person's stated return time arrives or every area has been read and no evidenced idea that fits a small diff is left.
+Record the start time from `date` and the person's return time in the notes. Before ending any turn, run `date` again and compare. Stop only when the return time has arrived or every area has been read and no evidenced idea that fits a small diff is left.
 
 ## Better for the people who use it
 
@@ -48,7 +48,7 @@ When a sibling project solved the same problem, port that solution and restyle i
 
 The person comes back to choices, not to cleanup:
 
-- Work on a new branch named `afk/<date>` from the default branch. When the working tree holds uncommitted work, build in a separate `git worktree` and leave that work exactly as it was.
+- Fetch the default branch and build in a new `git worktree` on a branch named `afk/<date>` from it, so the person's checkout stays exactly as it was. When that branch already exists, add `-2` or the next free number.
 - Commit locally, one change per commit, in the repository's own commit style. Each commit applies to the default branch on its own, or the report names the commit it needs.
 - Push, open pull requests, merge, deploy, post and send messages only when this request asked for it.
 - Treat connected services as read-only. Read analytics, error trackers and deploy logs, and change no settings, data or integrations.
@@ -103,7 +103,7 @@ Exercise every change where a person would meet it. Use the browser for interfac
 Seeing a change work proves the change. It says nothing about what the change broke. Before a commit stays, review it as someone who wants to send it back:
 
 - Find every surface the changed file renders in and look at each one. A shared component checked on one page is unchecked.
-- Compare with the default branch, not with the plan. Capture the same surfaces before and after, and treat any difference you didn't intend as a finding.
+- Compare with the default branch, not with the plan. Capture the "before" surfaces from a worktree of the default branch before building, then the same surfaces after. Treat any difference you didn't intend as a finding.
 - Walk the journeys that cross it: a reload, back and forward and a deep link. Repeat them signed out and with reduced motion.
 - Remove the change and run its new test. A test that still passes proves nothing.
 - Measure again whatever the idea's evidence measured.
@@ -134,7 +134,6 @@ Drafts from **Stay reversible** go with the ideas, ready to paste.
 | --- | --- |
 | A commit subject needs "and" | Split it into two commits |
 | The report lists commit subjects | Say what a user sees now, and why it was built |
-| A diff touches files the person had uncommitted | Move the work to a separate worktree and restore theirs |
-| A comment explains what the code does | Delete it unless the code would look wrong without it |
+| A diff touches files in the person's own checkout | Move the work to the run's worktree and restore theirs |
+| A new comment in the diff | Follow the repository's comment rule, or delete it unless the code would look wrong without it |
 | A new color, spacing value or component appears in the diff | Replace it with the repository's nearest existing one |
-| Time is left and built changes are unproven | Prove them before building the next idea |
