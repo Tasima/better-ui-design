@@ -7,9 +7,11 @@ description: Builds UI from a Figma file or a design image so it matches the des
 
 This skill turns a design into code that matches it. It reads the design at its source, builds with what the project already has, then compares the result against the design before calling it done.
 
-The design decides. Values come from the design file, never from your taste or a pattern you liked elsewhere. A change the design does not show is a deviation, and a deviation is the user's call.
-
 It owns no domain rules. Where the design breaks one, build it as designed and report the conflict with its owner. Contrast is a requirement in `better-accessibility` and a measurement in `better-colors`. Focus and semantics are `better-accessibility`, type is `better-typography` and spacing and structure are `better-layout`. Palette is `better-colors`, copy is `better-writing`, surfaces and icons are `better-ui` and motion is `better-motion`. Reviewing finished work is `interface-review`, exploring alternatives is `variant` and stress testing a component is `break`.
+
+## The design decides
+
+Values come from the design file, never from your taste or a pattern you liked elsewhere. A change the design does not show is a deviation, and a deviation is the user's call.
 
 ## 1. Read the design at its source
 
@@ -42,11 +44,15 @@ Check what data the design needs and wire it to what exists. Where the backend f
 
 Implement the frames, the breakpoints the frames define and the states the file draws, such as hover, empty or error. A state the file does not draw is not yours to design. Leave it to the existing component's default and list it as missing.
 
+Never remove an error or focus state because the design leaves it out. Keep the component's default, or a minimal error message where it has none, and list it as missing.
+
 Leave everything around the piece as it was. No neighbouring copy edits, no icon swaps, no "while I was here" cleanups. A diff wider than the design is the most common way this goes wrong.
 
 ## 4. Compare against the design
 
 Render the build at each frame's width beside the design screenshot and walk it element by element. Compare the properties **Read the design at its source** collected. "Gap is 12px, design is 16px" is a finding. "Feels a bit tight" is not.
+
+Where no dev server is running, start the project's own dev command and leave it running for the hand-over. Where no route mounts the piece yet, compare it on the nearest existing page or story. With neither, say the comparison is unverified and why.
 
 With a browser at hand, screenshot each width and compare. Without one, hand over the local URL with the widths to check and say the comparison is unverified. Do not report a match you did not look at.
 
@@ -76,8 +82,9 @@ Close by saying where the build is running and at which widths you compared.
 | Values in code that appear in no Figma response, only in the screenshot | Read them from the design context |
 | An arbitrary utility such as `w-[343px]` or a raw hex in the diff | Map it to a token, or ask if rounding shows |
 | A new file under the components directory for a frame that is not a component | Inline it as plain markup |
-| A loading or error branch the design never drew | Remove it, keep the default and list it as missing |
+| A loading or error branch the design never drew, written from scratch | Cut it back to the component's default or a minimal message, never to nothing, and list it as missing |
 | Files in the diff that no frame touches | Revert them |
-| A contrast or focus change the design does not show | Restore the design and report the conflict with its owner |
+| A color or contrast value the design does not show | Restore the design and report the conflict with its owner |
+| `outline-none` or `outline: none` with no focus style the design draws | Keep the default focus indicator and list focus as missing |
 | A comparison claimed with no screenshot of the build | Render each frame width, or say it is unverified |
 | Hard-coded sample data with no mention in the report | List it under **Unwired** |
