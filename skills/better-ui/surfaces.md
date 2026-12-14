@@ -83,11 +83,12 @@ A triangle centered by its bounding box looks pushed toward its flat side, so sh
 
 ### Asymmetric icons
 
-Stars, arrows and carets carry uneven visual weight. Fix the `viewBox` or path in the SVG, so the component needs no extra offset. Where the asset cannot change, nudge its wrapper:
+Stars, warning triangles, arrows and carets carry uneven visual weight. A star or a warning triangle sits low in its box and moves up, and an arrow or a caret moves along its axis. Fix the `viewBox` or path in the SVG, so the component needs no extra offset. Where the asset cannot change, nudge its wrapper by eye:
 
 ```tsx
-<span className="translate-x-px">
-  <StarIcon />
+// The nudge mirrors with the caret under RTL
+<span className="translate-x-px rtl:-translate-x-px">
+  <ChevronRightIcon className="rtl:-scale-x-100" />
 </span>
 ```
 
@@ -115,9 +116,11 @@ Three layers. The first acts as a 1px ring, the second adds lift and the third a
 Depth shadows vanish on dark backgrounds, so dark mode keeps one white ring:
 
 ```css
-/* Redefine under the project's dark selector */
---shadow-border: 0 0 0 1px oklch(1 0 0 / 0.08);
---shadow-border-hover: 0 0 0 1px oklch(1 0 0 / 0.13);
+/* Use the project's dark selector */
+.dark {
+  --shadow-border: 0 0 0 1px oklch(1 0 0 / 0.08);
+  --shadow-border-hover: 0 0 0 1px oklch(1 0 0 / 0.13);
+}
 ```
 
 ### Usage
@@ -126,17 +129,16 @@ Depth shadows vanish on dark backgrounds, so dark mode keeps one white ring:
 .card {
   border: 1px solid transparent; /* forced-colors mode drops box-shadow and paints this border */
   box-shadow: var(--shadow-border);
-  transition-property: box-shadow;
-  transition-duration: 150ms;
-  transition-timing-function: ease-out;
 }
 
-.card:hover {
-  box-shadow: var(--shadow-border-hover);
+@media (hover: hover) {
+  .card:hover {
+    box-shadow: var(--shadow-border-hover);
+  }
 }
 ```
 
-The transparent border keeps the box the same size as the border it replaces.
+The transparent border keeps the box the same size as the border it replaces. The shadow's hover transition takes its values from `better-motion`.
 
 ## Image outlines
 
@@ -144,8 +146,10 @@ The transparent border keeps the box the same size as the border it replaces.
 :root {
   --image-outline: oklch(0 0 0 / 0.1);
 }
-/* Redefine under the project's dark selector */
---image-outline: oklch(1 0 0 / 0.1);
+/* Use the project's dark selector */
+.dark {
+  --image-outline: oklch(1 0 0 / 0.1);
+}
 
 .content-image {
   outline: 1px solid var(--image-outline);

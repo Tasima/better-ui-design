@@ -1,6 +1,6 @@
 ---
 name: better-ui
-description: Polishes surfaces and icons with exact values for border radius, optical alignment, shadows and icon states.
+description: Polishes surfaces and icons with exact values for border radius, optical alignment, shadows and icon states. It also keeps hover effects off touch screens and scrolling inside overlays.
 ---
 
 # UI polish
@@ -47,7 +47,7 @@ An icon's rendered stroke tracks the weight of the text beside it, from `1.5px` 
 
 ## One SVG, recolored per state
 
-Icons use `currentColor` and take hover, selected and disabled states from CSS color and opacity, never from separate assets. Outline is the default variant, and fill marks the active state. Under `dir="rtl"`, mirror only icons whose meaning follows reading direction. See [icons.md](icons.md#icons-in-rtl).
+Icons use `currentColor` and take hover, selected and disabled states from CSS color and opacity, never from separate assets. Where the set offers outline and filled variants, outline is the default and fill marks the active state. Under `dir="rtl"`, mirror only icons whose meaning follows reading direction. See [icons.md](icons.md#icons-in-rtl).
 
 ## Before you finish
 
@@ -56,7 +56,9 @@ Icons use `currentColor` and take hover, selected and disabled states from CSS c
 | Padded parent and child with the same `rounded-*` or `border-radius` | Add the padding to the outer radius |
 | `box-shadow: 0 0 0 1px` ring with no `border` beside it | `border: 1px solid transparent` |
 | `outline-slate-*`, `outline-zinc-*` or a hex outline color on `img` | `outline-black/10` and `dark:outline-white/10` |
-| `fill="#..."` or `stroke="#..."` inside an icon SVG | `currentColor` |
+| `fill="#..."` or `stroke="#..."` inside an icon SVG that is not a brand or multicolor mark | `currentColor` |
+| Imports from two icon packages, such as `lucide-react` and `@heroicons/react`, on one surface | One library per surface |
+| `strokeWidth` on an icon rendered below its drawing grid with no `absoluteStrokeWidth` or `non-scaling-stroke` | `absoluteStrokeWidth` |
 | Plain-CSS `:hover` or Tailwind 3 `hover:` outside `@media (hover: hover)` | Wrap it in the query |
 | `overflow: auto` or `overflow-y-auto` on a dialog, drawer or menu with no `overscroll-behavior` | `overscroll-behavior: contain` |
 

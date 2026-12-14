@@ -17,7 +17,7 @@ npx skills add jakubkrehel/skills
 ## Skills that help build great interfaces
 
 - [**better-interface**](skills/better-interface/SKILL.md): Reviews a screen, flow or whole interface across **accessibility**, **layout**, **writing**, **typography**, **color**, **UI polish** and **motion**, and returns one ranked report.
-- [**better-ui**](skills/better-ui/SKILL.md): Polishes surfaces and icons with exact values for **border radius**, **optical alignment**, **shadows** and **icon states**.
+- [**better-ui**](skills/better-ui/SKILL.md): Polishes surfaces and icons with exact values for **border radius**, **optical alignment**, **shadows** and **icon states**. It also keeps **hover effects** off touch screens and **scrolling** inside overlays.
 - [**better-motion**](skills/better-motion/SKILL.md): Decides what should animate and builds it, with exact values for **duration**, **easing**, **scale** and **distance** and recipes for **enters**, **exits**, **icon swaps**, **shared layout animation** and **drag**.
 - [**better-typography**](skills/better-typography/SKILL.md): Sets and reviews how text renders, from the **type scale** and **spacing** to **font features**, **wrapping**, **truncation** and **punctuation**.
 - [**better-colors**](skills/better-colors/SKILL.md): Builds and checks color systems by **generating palettes**, **naming semantic tokens**, **converting between formats** and **measuring contrast**.

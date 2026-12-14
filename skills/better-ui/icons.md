@@ -40,7 +40,9 @@ Draw every icon with `currentColor` and let CSS state drive the color. Strip har
 ```css
 /* Use the project's color tokens */
 .icon-button { color: var(--icon-muted); }
-.icon-button:hover { color: var(--icon-strong); }
+@media (hover: hover) {
+  .icon-button:hover { color: var(--icon-strong); }
+}
 .icon-button[aria-pressed="true"] { color: var(--icon-active); }
 .icon-button:disabled { opacity: 0.4; }
 ```
@@ -69,8 +71,6 @@ Where an icon set offers outline and filled variants, use them as a state pair, 
 <TabIcon variant="solid" />
 ```
 
-Cross-fade the swap only where the change is infrequent, such as a bookmark or a like, with the values `better-motion` gives. An active tab swaps instantly.
-
 ## Design at render size
 
 - Test every icon at the smallest size it renders, often `16px`. It must stay recognizable there.
@@ -92,7 +92,7 @@ Under `dir="rtl"`, flip icons whose meaning is tied to reading direction, and le
 Use one mechanism per element. Two flips on one icon can compound back to unflipped.
 
 ```css
-[dir="rtl"] .icon-directional {
+.icon-directional:dir(rtl) {
   scale: -1 1;
 }
 ```
